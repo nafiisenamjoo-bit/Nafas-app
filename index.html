@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141c22" media="(prefers-color-scheme: dark)">
+<title>اپ‌های من</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #f4efe3;
+    --bg-2: #e6ecdd;
+    --bg-3: #f8f4ea;
+    --surface: #fffdf8;
+    --surface-2: #f6f1e6;
+    --ink: #22312d;
+    --ink-soft: #5d6b64;
+    --line: rgba(40, 60, 52, 0.12);
+    --sage: #6f8f77;
+    --sage-deep: #3f5f4c;
+    --amber: #b9853a;
+    --shadow: 0 12px 28px -14px rgba(35, 52, 44, 0.28);
+    --radius: 22px;
+    --card-vocab: #254878;
+    --card-vocab-soft: #e4eaf3;
+    --card-duo: #3f8f2a;
+    --card-duo-soft: #e2f2da;
+    --card-sham: #7a5a2c;
+    --card-sham-soft: #f1e5cf;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141c22;
+      --bg-2: #1b252c;
+      --bg-3: #10171c;
+      --surface: #1d282f;
+      --surface-2: #253138;
+      --ink: #edf2ee;
+      --ink-soft: #a7b6b0;
+      --line: rgba(230, 240, 234, 0.12);
+      --sage: #8fb598;
+      --sage-deep: #b9d6c0;
+      --amber: #d7ae6c;
+      --shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.7);
+      --card-vocab: #9db9e6;
+      --card-vocab-soft: #222f43;
+      --card-duo: #96d47c;
+      --card-duo-soft: #1f3020;
+      --card-sham: #e0bc82;
+      --card-sham-soft: #32291a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Vazirmatn", "Segoe UI", "Tahoma", "Iranian Sans", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 70% at 100% 0%, var(--bg-2) 0%, transparent 60%),
+      radial-gradient(110% 70% at 0% 100%, var(--bg-3) 0%, transparent 55%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.75;
+  }
+
+  .page {
+    width: min(760px, 100%);
+    margin: 0 auto;
+    padding: calc(26px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .seal {
+    width: 54px;
+    height: 54px;
+    flex: none;
+    border-radius: 19px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(150deg, var(--sage) 0%, var(--sage-deep) 100%);
+    box-shadow: var(--shadow);
+    color: #fbfaf4;
+  }
+
+  .seal svg { width: 30px; height: 30px; }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    margin: 2px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  .cards {
+    display: grid;
+    gap: 12px;
+  }
+
+  a.card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 16px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a.card:hover { border-color: var(--sage); }
+  a.card:active { transform: scale(0.985); }
+  a.card:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+
+  .icon {
+    width: 50px;
+    height: 50px;
+    flex: none;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+  }
+
+  .icon svg { width: 26px; height: 26px; }
+
+  .card.vocab .icon { background: var(--card-vocab-soft); color: var(--card-vocab); }
+  .card.duo .icon { background: var(--card-duo-soft); color: var(--card-duo); }
+  .card.sham .icon { background: var(--card-sham-soft); color: var(--card-sham); }
+
+  .meta { flex: 1; min-width: 0; }
+
+  .meta .name {
+    display: block;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .meta .sub {
+    display: block;
+    margin-top: 1px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .chev {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  footer.notes {
+    margin-top: 22px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .note {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    border: 1px dashed var(--line);
+    font-size: 12px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+
+  .note.quiet {
+    background: transparent;
+    border-style: solid;
+    border-color: transparent;
+    padding: 2px 6px 0;
+    font-size: 11.5px;
+    opacity: 0.82;
+  }
+
+  @media (min-width: 640px) {
+    .cards { grid-template-columns: 1fr; gap: 14px; }
+    a.card { padding: 19px 20px; }
+    h1 { font-size: 29px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+          <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+        </svg>
+      </div>
+      <div>
+        <h1>اپ‌های من</h1>
+        <p class="lead">ابزارهای روزمره‌ات، یک‌جا در دسترس</p>
+      </div>
+    </header>
+
+    <main class="cards">
+      <a class="card vocab" href="vocab-504/index.html">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/>
+            <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19"/>
+            <path d="M8.5 7.5h6"/>
+            <path d="M8.5 11h4"/>
+          </svg>
+        </span>
+        <span class="meta">
+          <span class="name">لغات ۵۰۴</span>
+          <span class="sub">درس‌های ۱ تا ۱۲ با تلفظ صوتی</span>
+        </span>
+        <span class="chev" aria-hidden="true">‹</span>
+      </a>
+
+      <a class="card duo" href="duolingo-tracker/index.html">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c3.6-1.7 6-4.7 6-8.6C18 8 15.5 4.6 12 3 8.5 4.6 6 8 6 12.4 6 16.3 8.4 19.3 12 21z"/>
+            <path d="M12 21v-8"/>
+            <path d="M12 15.5c-1.7-.2-3-1.2-3.6-2.7"/>
+            <path d="M12 13c1.6-.2 2.9-1.1 3.5-2.6"/>
+          </svg>
+        </span>
+        <span class="meta">
+          <span class="name">ردیاب دولینگو</span>
+          <span class="sub">ثبت تمرین روزانه و استریک</span>
+        </span>
+        <span class="chev" aria-hidden="true">‹</span>
+      </a>
+
+      <a class="card sham" href="shamadora-calendar/index.html">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
+            <path d="M3.5 10h17"/>
+            <path d="M8 3v4"/>
+            <path d="M16 3v4"/>
+            <path d="M8 14h3"/>
+            <path d="M8 17.5h6"/>
+          </svg>
+        </span>
+        <span class="meta">
+          <span class="name">تقویم ۳۰ روزه شامادورا</span>
+          <span class="sub">برنامه پست و استوری پیج</span>
+        </span>
+        <span class="chev" aria-hidden="true">‹</span>
+      </a>
+    </main>
+
+    <footer class="notes">
+      <p class="note">پیشرفتی که این‌جا ذخیره می‌شه فقط داخل همین مرورگر یا نسخهٔ تلگرام می‌مونه و به‌طور خودکار با اپ پیکل همگام نمی‌شه.</p>
+      <p class="note quiet">«تقویم ماهانه من» برای حفظ حریم خصوصی جداگانه و آفلاین نگه داشته شده.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        if (window.Telegram && window.Telegram.WebApp) {
+          var wa = window.Telegram.WebApp;
+          wa.ready();
+          wa.expand();
+          var tp = wa.themeParams || {};
+          var root = document.documentElement;
+          if (tp.bg_color) root.style.setProperty("--bg", tp.bg_color);
+          if (tp.secondary_bg_color) {
+            root.style.setProperty("--surface", tp.secondary_bg_color);
+            root.style.setProperty("--surface-2", tp.secondary_bg_color);
+          }
+          if (tp.text_color) root.style.setProperty("--ink", tp.text_color);
+          if (tp.hint_color) root.style.setProperty("--ink-soft", tp.hint_color);
+          if (tp.button_color) root.style.setProperty("--sage", tp.button_color);
+          if (wa.colorScheme === "dark") root.style.colorScheme = "dark";
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

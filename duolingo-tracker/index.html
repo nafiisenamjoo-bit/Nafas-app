@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ردیاب دولینگو</title>
+<style>
+/*
+  Concept exploration (three distinct physical objects):
+  1. Tactile emerald stamp/punch board (like a thick matte leaf-green loyalty punch card with raised rubber-press buttons and bright lime ink stamps).
+  2. Brass mechanical flip-counter sitting on a dark walnut study desk.
+  3. Sunny yellow language passport stamped with round violet customs ink.
+
+  Chosen look: #1 — Tactile emerald punch board with warm crisp off-white paper deck below (#f3f8f0 ground in light mode, deep forest #0f1d14 in dark mode) and signature joyful leaf-green (#46a302 / #58cc02) + flame amber (#ff9600) raised 3D-press buttons. Built around Nafas's daily Duolingo 💚 streak and vocabulary flashcards.
+*/
+
+:root {
+  --bg: #eef7e8;
+  --surface: #ffffff;
+  --surface-soft: #f5fbf1;
+  --ink: #172614;
+  --ink-muted: #4b6147;
+  --line: #d4e6ca;
+  --green: #4fb800;
+  --green-dark: #388800;
+  --green-soft: #e2f6d5;
+  --orange: #ff8c00;
+  --orange-dark: #cc6e00;
+  --orange-soft: #fff2df;
+  --danger: #d9382e;
+  --danger-soft: #fdebe9;
+  --hero-bg: #2f8f18;
+  --hero-deep: #1e630d;
+  --hero-ink: #ffffff;
+  --shadow: 0 10px 28px rgba(24, 58, 16, 0.08);
+  --radius: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1b13;
+    --surface: #18291e;
+    --surface-soft: #1f3326;
+    --ink: #eef7ea;
+    --ink-muted: #a6bfa2;
+    --line: #2d4735;
+    --green: #58cc02;
+    --green-dark: #368000;
+    --green-soft: #1f3c16;
+    --orange: #ffa024;
+    --orange-dark: #b86600;
+    --orange-soft: #3a2a12;
+    --danger: #ff6b61;
+    --danger-soft: #3a1c1b;
+    --hero-bg: #1d5714;
+    --hero-deep: #143f0d;
+    --hero-ink: #f7fff4;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+}
+
+/* Top emerald punch-board hero */
+.hero {
+  background: linear-gradient(155deg, var(--hero-bg) 0%, var(--hero-deep) 100%);
+  color: var(--hero-ink);
+  padding: calc(18px + env(safe-area-inset-top)) 18px 26px;
+  border-radius: 0 0 32px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 220px;
+  height: 220px;
+  top: -70px;
+  left: -60px;
+}
+
+.hero::after {
+  width: 140px;
+  height: 140px;
+  bottom: -45px;
+  right: -30px;
+}
+
+.hero-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-owl {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.lang-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.streak-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.streak-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.flame-wrap {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  transform-origin: center bottom;
+}
+
+.flame-wrap.lit {
+  animation: flamePop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes flamePop {
+  0% { transform: scale(0.75) rotate(-8deg); }
+  55% { transform: scale(1.16) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.streak-number {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.streak-label {
+  font-size: 15px;
+  font-weight: 700;
+  opacity: 0.96;
+  margin-top: 2px;
+}
+
+.streak-note {
+  font-size: 13px;
+  opacity: 0.88;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.mini-stat {
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 9px 13px;
+  text-align: center;
+  min-width: 78px;
+}
+
+.mini-stat strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-stat span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* Main action punch button */
+.punch-card {
+  margin-top: -14px;
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.punch-btn {
+  width: 100%;
+  min-height: 58px;
+  border: none;
+  border-radius: 18px;
+  background: var(--green);
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 5px 0 var(--green-dark);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+}
+
+.punch-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--green-dark);
+}
+
+.punch-btn.done {
+  background: var(--orange);
+  box-shadow: 0 5px 0 var(--orange-dark);
+}
+
+.punch-btn.done:active {
+  box-shadow: 0 1px 0 var(--orange-dark);
+}
+
+.punch-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+
+.punch-meta a {
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .punch-meta a { color: #7ee336; }
+}
+
+/* View layout */
+.grid-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (min-width: 780px) {
+  .grid-main.two-col {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* 7-day tactile punch strip */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.day-slot {
+  border: 2px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 16px;
+  min-height: 76px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.day-slot:active {
+  transform: scale(0.94);
+}
+
+.day-slot.is-today {
+  border-color: var(--green);
+}
+
+.day-slot.checked {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.day-slot.future {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.day-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.day-stamp {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px dashed var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.day-slot.checked .day-stamp {
+  border: none;
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 2px 0 var(--green-dark);
+}
+
+.day-num {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Month calendar heatmap */
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.icon-btn:active {
+  transform: scale(0.93);
+}
+
+.month-weekdays,
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.month-weekdays span {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding-bottom: 4px;
+}
+
+.cal-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-cell.empty {
+  border-color: transparent;
+  background: transparent;
+  cursor: default;
+}
+
+.cal-cell.checked {
+  background: var(--green);
+  border-color: var(--green-dark);
+  color: #fff;
+}
+
+.cal-cell.today {
+  outline: 2.5px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.cal-cell.future {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cal-cell:not(.empty):not(.future):active {
+  transform: scale(0.9);
+}
+
+/* Word notebook / flashcards */
+.word-form {
+  display: grid;
+  gap: 10px;
+}
+
+.field {
+  width: 100%;
+  min-height: 46px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--green);
+  background: var(--surface);
+}
+
+.btn-secondary {
+  min-height: 46px;
+  border: 2px solid var(--green);
+  background: var(--green);
+  color: #fff;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+
+.btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--green-dark);
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip.active {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  .chip.active { color: #8af243; }
+}
+
+.word-list {
+  display: grid;
+  gap: 10px;
+}
+
+.flashcard {
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-soft);
+  overflow: hidden;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.flashcard.mastered {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.flash-tap {
+  width: 100%;
+  min-height: 78px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  text-align: right;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flash-tap:active {
+  opacity: 0.78;
+}
+
+.flash-term {
+  font-size: 20px;
+  font-weight: 800;
+  font-family: "Barlow Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.flash-meaning {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  .flash-meaning { color: #8af243; }
+}
+
+.flash-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.flash-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.flash-actions {
+  display: flex;
+  border-top: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  .flash-actions { background: rgba(0, 0, 0, 0.16); }
+}
+
+.flash-action {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.flash-action + .flash-action {
+  border-right: 1.5px solid var(--line);
+}
+
+.flash-action.del {
+  color: var(--danger);
+}
+
+.flash-action.del.confirm {
+  background: var(--danger-soft);
+  font-weight: 800;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 24px 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* Settings controls */
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 2px solid var(--line);
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.nav-btn {
+  min-height: 50px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.nav-btn.active {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  .nav-btn.active { color: #8af243; }
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(-24px);
+  background: #1a2e16;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  z-index: 60;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* --- همراه مینی‌اپ تلگرام: نوار بازگشت و پیام درون‌صفحه‌ای --- */
+.tg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 12px 0;
+  padding-top: calc(10px + var(--tg-top, 0px) + env(safe-area-inset-top));
+  pointer-events: none;
+}
+.tg-home-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #1f2a2a;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent;
+}
+.tg-home-btn:active { transform: scale(0.96); }
+@media (prefers-color-scheme: dark) {
+  .tg-home-btn {
+    background: rgba(28, 38, 46, 0.78);
+    color: #eef3f2;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+.tg-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(18px);
+  max-width: min(90vw, 340px);
+  text-align: center;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(24, 36, 34, 0.94);
+  color: #ffffff;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, "Iranian Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.8;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  z-index: 90;
+}
+.tg-notice.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+<div class="tg-bar"><a class="tg-home-btn" href="../index.html" aria-label="بازگشت به منوی اپ‌ها">← منوی اپ‌ها</a></div>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <svg class="brand-owl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="6" y="8" width="52" height="48" rx="22" fill="#58CC02" stroke="#ffffff" stroke-width="3"/>
+          <path d="M16 14 L20 22 L28 16 Z" fill="#58CC02"/>
+          <path d="M48 14 L44 22 L36 16 Z" fill="#58CC02"/>
+          <ellipse cx="23" cy="31" rx="9" ry="10" fill="#FFFFFF"/>
+          <ellipse cx="41" cy="31" rx="9" ry="10" fill="#FFFFFF"/>
+          <circle cx="25" cy="31" r="4.5" fill="#172614"/>
+          <circle cx="39" cy="31" r="4.5" fill="#172614"/>
+          <circle cx="26.5" cy="29.3" r="1.5" fill="#FFFFFF"/>
+          <circle cx="40.5" cy="29.3" r="1.5" fill="#FFFFFF"/>
+          <path d="M27 39 Q32 45 37 39 Q32 35 27 39 Z" fill="#FF9600"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">ردیاب دولینگو</h1>
+          <div class="brand-sub" id="todayLabel">—</div>
+        </div>
+      </div>
+      <div class="lang-badge" id="langBadge">انگلیسی</div>
+    </div>
+
+    <div class="streak-stage">
+      <div class="streak-main">
+        <div class="flame-wrap" id="flameWrap" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="60" height="60">
+            <path id="flameOuter" d="M33 6 C35 17 49 23 49 38 C49 49 41.5 57 32 57 C21.5 57 15 49 15 39 C15 29 22 24 23 16 C27 20 28 24 28 24 C29 16 33 6 33 6 Z" fill="#B8D8B0"/>
+            <path id="flameInner" d="M32 29 C35 34 41 37 41 44 C41 50 37 54 32 54 C27 54 23 50 23 44 C23 39 27 35 32 29 Z" fill="#E6F5E2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="streak-number" id="streakCount">۰</div>
+          <div class="streak-label">روز استریک پشت‌سرهم</div>
+          <div class="streak-note" id="streakNote">امروز تمرین کن تا شعله‌ت روشن بشه</div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="mini-stat">
+          <strong id="bestCount">۰</strong>
+          <span>بهترین</span>
+        </div>
+        <div class="mini-stat">
+          <strong id="wordsTotal">۰</strong>
+          <span>لغت</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="punch-card" aria-label="ثبت تمرین امروز">
+    <button type="button" class="punch-btn" id="todayBtn">
+      <span id="todayBtnText">تمرین امروز رو انجام دادم</span>
+    </button>
+    <div class="punch-meta">
+      <span id="goalSummary">هدف روزانه: ۱۰ دقیقه</span>
+      <a href="#" data-tg-prompt="ساعت یادآوری روزانه دولینگوم رو تغییر بده">تغییر ساعت یادآوری (۱۲ ظهر)</a>
+    </div>
+  </section>
+
+  <!-- View 1: Streak & Calendar -->
+  <section class="view active" id="view-streak">
+    <div class="grid-main two-col">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">این هفته</h2>
+            <div class="card-sub">روی هر روز بزن تا تیک بخوره یا برداشته بشه</div>
+          </div>
+          <span class="card-sub" id="weekDoneText">۰ از ۷ روز</span>
+        </div>
+        <div class="week-strip" id="weekStrip"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" id="calTitle">تقویم ماهانه</h2>
+            <div class="card-sub">روزهای قبلی رو هم می‌تونی دستی علامت بزنی</div>
+          </div>
+          <div class="month-nav">
+            <button type="button" class="icon-btn" id="prevMonth" aria-label="ماه قبل">›</button>
+            <button type="button" class="icon-btn" id="nextMonth" aria-label="ماه بعد">‹</button>
+          </div>
+        </div>
+        <div class="month-weekdays">
+          <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+        </div>
+        <div class="month-grid" id="monthGrid"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- View 2: Vocabulary Flashcards -->
+  <section class="view" id="view-words">
+    <div class="grid-main two-col">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">افزودن لغت جدید</h2>
+            <div class="card-sub">هر کلمه جدیدی توی دولینگو دیدی اینجا نگه دار</div>
+          </div>
+        </div>
+        <form class="word-form" id="wordForm">
+          <input type="text" class="field ltr" id="wordTerm" placeholder="مثلاً: resilient" required autocomplete="off">
+          <input type="text" class="field" id="wordMeaning" placeholder="معنی فارسی (مثلاً: تاب‌آور، انعطاف‌پذیر)" required autocomplete="off">
+          <input type="text" class="field" id="wordNote" placeholder="مثال یا نکته کوتاه (اختیاری)" autocomplete="off">
+          <button type="submit" class="btn-secondary">ذخیره توی دفترچه</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">فلش‌کارت‌ها</h2>
+            <div class="card-sub">روی هر کارت بزن تا معنیش رو ببینی</div>
+          </div>
+          <span class="card-sub" id="masteredSummary">۰ یادگرفته</span>
+        </div>
+        <div class="filter-row" role="tablist" aria-label="فیلتر لغت‌ها">
+          <button type="button" class="chip active" data-filter="all">همه</button>
+          <button type="button" class="chip" data-filter="learning">در حال تمرین</button>
+          <button type="button" class="chip" data-filter="mastered">یادگرفته‌شده</button>
+        </div>
+        <input type="search" class="field" id="wordSearch" placeholder="جست‌وجو بین لغت‌ها..." style="margin-bottom: 12px;">
+        <div class="word-list" id="wordList"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- View 3: Goal & Setup -->
+  <section class="view" id="view-goal">
+    <div class="grid-main">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">زبان مورد یادگیری</h2>
+            <div class="card-sub">روی بنر بالای صفحه نمایش داده می‌شه</div>
+          </div>
+        </div>
+        <div class="option-grid" id="langOptions"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">هدف روزانه</h2>
+            <div class="card-sub">چقدر می‌خوای هر روز تمرین کنی؟</div>
+          </div>
+        </div>
+        <div class="option-grid" id="goalOptions"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">انتقال استریک قبلی دولینگو</h2>
+            <div class="card-sub">اگه همین الان توی دولینگو چند روز استریک داری، اینجا واردش کن تا از صفر شروع نشه</div>
+          </div>
+        </div>
+        <div class="setting-row">
+          <input type="number" min="0" max="9999" inputmode="numeric" class="field ltr" id="baseStreakInput" placeholder="مثلاً 45" style="max-width: 170px;">
+          <button type="button" class="btn-secondary" id="saveBaseStreak" style="padding: 0 22px;">ذخیره عدد</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">یادآوری در چت</h2>
+            <div class="card-sub">یادآوری روزانه الان روی ساعت ۱۲:۰۰ ظهر به وقت ایران تنظیمه</div>
+          </div>
+        </div>
+        <a class="link-btn" href="#" data-tg-prompt="ساعت یادآوری روزانه دولینگوم رو عوض کن">تغییر ساعت یادآوری در چت</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="بخش‌های مینی‌اپ">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-btn active" data-tab="streak">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-flame"></use></svg>
+      <span>استریک</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="words">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
+      <span>لغت‌ها</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="goal">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-target"></use></svg>
+      <span>هدف</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  const TZ = 'Asia/Tehran';
+  const STARTER_WORDS = [
+    { id: 'st1', term: 'streak', meaning: 'زنجیره تمرین روزانه', note: 'Keep your streak alive!' },
+    { id: 'st2', term: 'resilient', meaning: 'تاب‌آور، مقاوم', note: 'She is resilient after tough days.' },
+    { id: 'st3', term: 'consistent', meaning: 'پیوسته، منظم', note: 'Consistent practice wins.' }
+  ];
+  const LANGS = ['انگلیسی', 'آلمانی', 'فرانسوی', 'اسپانیایی', 'ایتالیایی', 'کره‌ای', 'ژاپنی'];
+  const GOALS = [5, 10, 15, 20, 30];
+  const PERSIAN_DAYS_SHORT = ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش'];
+
+  const state = {
+    tab: sessionStorage.getItem('duo_tab') || 'streak',
+    filter: 'all',
+    search: '',
+    flipped: new Set(),
+    confirmDelete: null,
+    calOffsetMonths: 0
+  };
+
+  const faNum = (n) => Number(n).toLocaleString('fa-IR');
+
+  function tehranParts(date) {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: TZ,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+    const parts = {};
+    fmt.formatToParts(date).forEach(p => { if (p.type !== 'literal') parts[p.type] = Number(p.value); });
+    return parts;
+  }
+
+  function isoFromYMD(y, m, d) {
+    return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  }
+
+  function dateFromISO(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  }
+
+  function shiftISO(iso, deltaDays) {
+    const dt = dateFromISO(iso);
+    dt.setUTCDate(dt.getUTCDate() + deltaDays);
+    return isoFromYMD(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+
+  function getTodayISO() {
+    const p = tehranParts(new Date());
+    return isoFromYMD(p.year, p.month, p.day);
+  }
+
+  function formatPersianDate(iso, opts) {
+    try {
+      return new Intl.DateTimeFormat('fa-IR', { timeZone: TZ, ...opts }).format(dateFromISO(iso));
+    } catch {
+      return iso;
+    }
+  }
+
+  function getDayKey(iso) { return 'day_' + iso; }
+
+  function isChecked(iso) {
+    return localStorage.getItem(getDayKey(iso)) === '1';
+  }
+
+  function setChecked(iso, val) {
+    if (val) {
+      localStorage.setItem(getDayKey(iso), '1');
+    } else {
+      localStorage.removeItem(getDayKey(iso));
+    }
+  }
+
+  function getAllCheckedDays() {
+    const set = new Set();
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('day_') && localStorage.getItem(k) === '1') {
+        set.add(k.slice(4));
+      }
+    }
+    return set;
+  }
+
+  function getLang() { return localStorage.getItem('lang_label') || 'انگلیسی'; }
+  function getGoal() { return Number(localStorage.getItem('goal_daily') || 10); }
+  function getBaseStreak() {
+    const v = Number(localStorage.getItem('base_streak') || 0);
+    return Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+  }
+
+  function calcStreaks() {
+    const today = getTodayISO();
+    const checked = getAllCheckedDays();
+    const base = getBaseStreak();
+    let streak = 0;
+
+    let cursor = checked.has(today) ? today : shiftISO(today, -1);
+    while (checked.has(cursor)) {
+      streak++;
+      cursor = shiftISO(cursor, -1);
+    }
+
+    const totalCurrent = streak > 0 ? base + streak : base;
+
+    const sorted = Array.from(checked).sort();
+    let best = base;
+    let run = 0;
+    let prev = null;
+    for (const d of sorted) {
+      if (prev && shiftISO(prev, 1) === d) {
+        run++;
+      } else {
+        run = 1;
+      }
+      if (base + run > best) best = base + run;
+      prev = d;
+    }
+
+    return {
+      current: totalCurrent,
+      best: Math.max(best, totalCurrent),
+      todayDone: checked.has(today),
+      totalDays: checked.size
+    };
+  }
+
+  function getWords() {
+    const map = new Map();
+    for (const w of STARTER_WORDS) {
+      if (localStorage.getItem('starter_hidden_' + w.id) === '1') continue;
+      const mastered = localStorage.getItem('word_mastered_' + w.id) === '1';
+      map.set(w.id, { ...w, mastered, isStarter: true });
+    }
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('word_item_')) {
+        try {
+          const obj = JSON.parse(localStorage.getItem(k));
+          if (obj && obj.id && obj.term) {
+            obj.mastered = localStorage.getItem('word_mastered_' + obj.id) === '1';
+            map.set(obj.id, obj);
+          }
+        } catch {}
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+  }
+
+  function burstConfetti() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width = window.innerWidth;
+    const h = canvas.height = window.innerHeight;
+    const colors = ['#58cc02', '#ff9600', '#ffd900', '#1cb0f6', '#ffffff'];
+    const parts = Array.from({ length: 42 }, () => ({
+      x: w * 0.5 + (Math.random() - 0.5) * 140,
+      y: Math.min(h * 0.35, 250),
+      vx: (Math.random() - 0.5) * 10,
+      vy: -6 - Math.random() * 7,
+      size: 6 + Math.random() * 6,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.25,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 62
+    }));
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      let alive = false;
+      for (const p of parts) {
+        if (p.life <= 0) continue;
+        alive = true;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.rot += p.vr;
+        p.life--;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life / 62);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+        ctx.restore();
+      }
+      if (alive) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, w, h);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function renderHeaderAndPunch() {
+    const today = getTodayISO();
+    const s = calcStreaks();
+    const words = getWords();
+
+    document.getElementById('todayLabel').textContent = formatPersianDate(today, {
+      weekday: 'long', day: 'numeric', month: 'long'
+    });
+    document.getElementById('langBadge').textContent = getLang();
+    document.getElementById('streakCount').textContent = faNum(s.current);
+    document.getElementById('bestCount').textContent = faNum(s.best);
+    document.getElementById('wordsTotal').textContent = faNum(words.length);
+    document.getElementById('goalSummary').textContent = `هدف روزانه: ${faNum(getGoal())} دقیقه`;
+
+    const flameOuter = document.getElementById('flameOuter');
+    const flameInner = document.getElementById('flameInner');
+    if (s.todayDone || s.current > 0) {
+      flameOuter.setAttribute('fill', s.todayDone ? '#FF9600' : '#FFBE55');
+      flameInner.setAttribute('fill', s.todayDone ? '#FFE36E' : '#FFF1B8');
+    } else {
+      flameOuter.setAttribute('fill', '#B8D8B0');
+      flameInner.setAttribute('fill', '#E6F5E2');
+    }
+
+    const note = document.getElementById('streakNote');
+    const btn = document.getElementById('todayBtn');
+    const btnText = document.getElementById('todayBtnText');
+    if (s.todayDone) {
+      note.textContent = 'آفرین! تمرین امروز ثبت شد';
+      btn.classList.add('done');
+      btnText.textContent = 'تمرین امروز ثبت شد (لغو)';
+    } else {
+      note.textContent = s.current > 0 ? 'امروز هم تمرین کن تا زنجیره‌ت نشکنه' : 'امروز تمرین کن تا شعله‌ت روشن بشه';
+      btn.classList.remove('done');
+      btnText.textContent = 'تمرین امروز رو انجام دادم';
+    }
+  }
+
+  function renderWeekStrip() {
+    const today = getTodayISO();
+    const todayDow = dateFromISO(today).getUTCDay(); // 0=Sun..6=Sat
+    const daysSinceSat = (todayDow + 1) % 7;
+    const satISO = shiftISO(today, -daysSinceSat);
+
+    const wrap = document.getElementById('weekStrip');
+    wrap.innerHTML = '';
+    let doneCount = 0;
+
+    for (let i = 0; i < 7; i++) {
+      const iso = shiftISO(satISO, i);
+      const checked = isChecked(iso);
+      const isFuture = iso > today;
+      const isToday = iso === today;
+      if (checked) doneCount++;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day-slot' + (checked ? ' checked' : '') + (isToday ? ' is-today' : '') + (isFuture ? ' future' : '');
+      btn.disabled = isFuture;
+      const dow = dateFromISO(iso).getUTCDay();
+      const dayNum = formatPersianDate(iso, { day: 'numeric' });
+      btn.innerHTML = `<span class="day-name">${PERSIAN_DAYS_SHORT[dow]}</span><span class="day-stamp">${checked ? '✓' : ''}</span><span class="day-num">${dayNum}</span>`;
+      btn.addEventListener('click', () => {
+        if (isFuture) return;
+        const next = !isChecked(iso);
+        setChecked(iso, next);
+        if (isToday && next) {
+          animateFlame();
+          burstConfetti();
+          showToast('ایول! استریکت محفوظ موند');
+        }
+        renderAll();
+      });
+      wrap.appendChild(btn);
+    }
+
+    document.getElementById('weekDoneText').textContent = `${faNum(doneCount)} از ۷ روز`;
+  }
+
+  function renderMonthCalendar() {
+    const today = getTodayISO();
+    const [ty, tm] = today.split('-').map(Number);
+    const ref = new Date(Date.UTC(ty, tm - 1 + state.calOffsetMonths, 1, 12, 0, 0));
+    const y = ref.getUTCFullYear();
+    const m = ref.getUTCMonth() + 1;
+    const firstISO = isoFromYMD(y, m, 1);
+    const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+
+    document.getElementById('calTitle').textContent = formatPersianDate(firstISO, { month: 'long', year: 'numeric' });
+    document.getElementById('nextMonth').disabled = state.calOffsetMonths >= 0;
+
+    const firstDow = dateFromISO(firstISO).getUTCDay();
+    const leadEmpty = (firstDow + 1) % 7;
+
+    const grid = document.getElementById('monthGrid');
+    grid.innerHTML = '';
+
+    for (let i = 0; i < leadEmpty; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'cal-cell empty';
+      grid.appendChild(sp);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = isoFromYMD(y, m, d);
+      const checked = isChecked(iso);
+      const isFuture = iso > today;
+      const isToday = iso === today;
+
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cal-cell' + (checked ? ' checked' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '');
+      cell.disabled = isFuture;
+      cell.textContent = faNum(d);
+      cell.addEventListener('click', () => {
+        if (isFuture) return;
+        const next = !isChecked(iso);
+        setChecked(iso, next);
+        if (isToday && next) {
+          animateFlame();
+          burstConfetti();
+        }
+        renderAll();
+      });
+      grid.appendChild(cell);
+    }
+  }
+
+  function renderWords() {
+    const all = getWords();
+    const masteredCount = all.filter(w => w.mastered).length;
+    document.getElementById('masteredSummary').textContent = `${faNum(masteredCount)} یادگرفته`;
+
+    const q = state.search.trim().toLowerCase();
+    const list = all.filter(w => {
+      if (state.filter === 'learning' && w.mastered) return false;
+      if (state.filter === 'mastered' && !w.mastered) return false;
+      if (q && !w.term.toLowerCase().includes(q) && !w.meaning.toLowerCase().includes(q) && !(w.note || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const box = document.getElementById('wordList');
+    box.innerHTML = '';
+
+    if (list.length === 0) {
+      box.innerHTML = `<div class="empty-box">هنوز لغتی توی این بخش نیست. یه لغت جدید اضافه کن!</div>`;
+      return;
+    }
+
+    for (const w of list) {
+      const isOpen = state.flipped.has(w.id);
+      const card = document.createElement('div');
+      card.className = 'flashcard' + (w.mastered ? ' mastered' : '');
+
+      const tap = document.createElement('button');
+      tap.type = 'button';
+      tap.className = 'flash-tap';
+      if (isOpen) {
+        tap.innerHTML = `<div><div class="flash-meaning">${esc(w.meaning)}</div>${w.note ? `<div class="flash-note ltr">${esc(w.note)}</div>` : ''}</div><span class="flash-hint">${esc(w.term)}</span>`;
+      } else {
+        tap.innerHTML = `<div><div class="flash-term ltr">${esc(w.term)}</div></div><span class="flash-hint">دیدن معنی</span>`;
+      }
+      tap.addEventListener('click', () => {
+        if (state.flipped.has(w.id)) state.flipped.delete(w.id);
+        else state.flipped.add(w.id);
+        renderWords();
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'flash-actions';
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'flash-action';
+      toggleBtn.textContent = w.mastered ? 'برگرد به تمرین' : 'یاد گرفتم ✓';
+      toggleBtn.addEventListener('click', () => {
+        if (w.mastered) {
+          localStorage.removeItem('word_mastered_' + w.id);
+        } else {
+          localStorage.setItem('word_mastered_' + w.id, '1');
+          showToast('ایول! رفت توی یادگرفته‌شده‌ها');
+        }
+        renderAll();
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      const confirming = state.confirmDelete === w.id;
+      delBtn.className = 'flash-action del' + (confirming ? ' confirm' : '');
+      delBtn.textContent = confirming ? 'مطمئنی؟ حذف' : 'حذف';
+      delBtn.addEventListener('click', () => {
+        if (!confirming) {
+          state.confirmDelete = w.id;
+          renderWords();
+          setTimeout(() => {
+            if (state.confirmDelete === w.id) { state.confirmDelete = null; renderWords(); }
+          }, 3000);
+          return;
+        }
+        state.confirmDelete = null;
+        if (w.isStarter) {
+          localStorage.setItem('starter_hidden_' + w.id, '1');
+        } else {
+          localStorage.removeItem('word_item_' + w.id);
+        }
+        localStorage.removeItem('word_mastered_' + w.id);
+        showToast('لغت حذف شد');
+        renderAll();
+      });
+
+      actions.appendChild(toggleBtn);
+      actions.appendChild(delBtn);
+      card.appendChild(tap);
+      card.appendChild(actions);
+      box.appendChild(card);
+    }
+  }
+
+  function renderSettings() {
+    const langWrap = document.getElementById('langOptions');
+    langWrap.innerHTML = '';
+    const curLang = getLang();
+    for (const l of LANGS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (curLang === l ? ' active' : '');
+      b.textContent = l;
+      b.addEventListener('click', () => {
+        localStorage.setItem('lang_label', l);
+        showToast(`زبان روی ${l} تنظیم شد`);
+        renderAll();
+      });
+      langWrap.appendChild(b);
+    }
+
+    const goalWrap = document.getElementById('goalOptions');
+    goalWrap.innerHTML = '';
+    const curGoal = getGoal();
+    for (const g of GOALS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (curGoal === g ? ' active' : '');
+      b.textContent = `${faNum(g)} دقیقه`;
+      b.addEventListener('click', () => {
+        localStorage.setItem('goal_daily', String(g));
+        showToast(`هدف روزانه: ${faNum(g)} دقیقه`);
+        renderAll();
+      });
+      goalWrap.appendChild(b);
+    }
+
+    const inp = document.getElementById('baseStreakInput');
+    if (document.activeElement !== inp) {
+      const b = getBaseStreak();
+      inp.value = b > 0 ? String(b) : '';
+    }
+  }
+
+  function renderTabs() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === state.tab);
+    });
+    document.querySelectorAll('.view').forEach(v => {
+      v.classList.toggle('active', v.id === 'view-' + state.tab);
+    });
+  }
+
+  function animateFlame() {
+    const el = document.getElementById('flameWrap');
+    el.classList.remove('lit');
+    void el.offsetWidth;
+    el.classList.add('lit');
+  }
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  function renderAll() {
+    renderHeaderAndPunch();
+    renderWeekStrip();
+    renderMonthCalendar();
+    renderWords();
+    renderSettings();
+    renderTabs();
+  }
+
+  // Events
+  document.getElementById('todayBtn').addEventListener('click', () => {
+    const today = getTodayISO();
+    const next = !isChecked(today);
+    setChecked(today, next);
+    if (next) {
+      animateFlame();
+      burstConfetti();
+      showToast('دمت گرم! تمرین امروز ثبت شد');
+    } else {
+      showToast('تیک امروز برداشته شد');
+    }
+    renderAll();
+  });
+
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    state.calOffsetMonths--;
+    renderMonthCalendar();
+  });
+
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    if (state.calOffsetMonths < 0) {
+      state.calOffsetMonths++;
+      renderMonthCalendar();
+    }
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      sessionStorage.setItem('duo_tab', state.tab);
+      renderTabs();
+    });
+  });
+
+  document.querySelectorAll('.chip[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.toggle('active', c === btn));
+      renderWords();
+    });
+  });
+
+  document.getElementById('wordSearch').addEventListener('input', (e) => {
+    state.search = e.target.value;
+    renderWords();
+  });
+
+  document.getElementById('wordForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const term = document.getElementById('wordTerm').value.trim();
+    const meaning = document.getElementById('wordMeaning').value.trim();
+    const note = document.getElementById('wordNote').value.trim();
+    if (!term || !meaning) return;
+    const id = 'u' + Date.now().toString(36);
+    localStorage.setItem('word_item_' + id, JSON.stringify({
+      id, term, meaning, note, created: new Date().toISOString()
+    }));
+    document.getElementById('wordTerm').value = '';
+    document.getElementById('wordMeaning').value = '';
+    document.getElementById('wordNote').value = '';
+    showToast('لغت اضافه شد!');
+    renderAll();
+  });
+
+  document.getElementById('saveBaseStreak').addEventListener('click', () => {
+    const raw = document.getElementById('baseStreakInput').value.trim();
+    const val = Math.max(0, Math.floor(Number(raw) || 0));
+    if (val > 0) localStorage.setItem('base_streak', String(val));
+    else localStorage.removeItem('base_streak');
+    showToast(val > 0 ? `استریک پایه روی ${faNum(val)} روز تنظیم شد` : 'استریک پایه پاک شد');
+    renderAll();
+  });
+
+  renderAll();
+})();
+</script>
+<script>
+(function () {
+  function initTg() {
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        var wa = window.Telegram.WebApp;
+        wa.ready();
+        wa.expand();
+        var top = 0;
+        if (wa.safeAreaInset && typeof wa.safeAreaInset.top === "number") top += wa.safeAreaInset.top;
+        if (wa.contentSafeAreaInset && typeof wa.contentSafeAreaInset.top === "number") top += wa.contentSafeAreaInset.top;
+        if (top > 0) document.documentElement.style.setProperty("--tg-top", top + "px");
+      }
+    } catch (e) {}
+  }
+  initTg();
+
+  var noticeEl = document.createElement("div");
+  noticeEl.className = "tg-notice";
+  noticeEl.setAttribute("role", "status");
+  noticeEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(noticeEl);
+
+  var noticeTimer = null;
+  function showNotice(msg) {
+    noticeEl.textContent = msg;
+    noticeEl.classList.add("show");
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { noticeEl.classList.remove("show"); }, 2400);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var target = ev.target;
+    var link = target && target.closest ? target.closest("[data-tg-prompt]") : null;
+    if (!link) return;
+    ev.preventDefault();
+    showNotice("این بخش فقط داخل چت اپ پیکل فعال است");
+  });
+})();
+</script>
+</body>
+</html>

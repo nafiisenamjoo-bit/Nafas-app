@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقویم ۳۰ روزه شامادورا</title>
+<style>
+/*
+  Three directions considered:
+  1. Modern bright social-media dashboard (white cards, bright pink/purple Instagram gradient pills) — too generic, loses Shamadora's handmade soul.
+  2. Corkboard with kraft pinned sticky notes and pushpins — warm craft feel, but visually cluttered on a small phone screen.
+  3. Antique embroidery studio linen & brass wall calendar (warm woven ivory linen ground #F3ECE0, deep forest-teal heirloom frame #223E38, burnished antique brass #B08742, woven rose crimson accents #A02C50, subtle stitched dashed rules) — directly echoes Shamadora's real green-and-gold oval frame and rose bouquet. Chosen!
+  Dark mode shifts to the heirloom studio at night: deep forest-teal ground #142420, muted warm linen ink #F1E9DD, soft brass #D2AC68, dusty rose #DF6F91.
+*/
+
+:root {
+  --bg: #F3ECE0;
+  --surface: #FBF7F0;
+  --surface-alt: #EAE0D1;
+  --hero-bg: #213C36;
+  --hero-ink: #F7F1E7;
+  --hero-muted: #C8D3CD;
+  --ink: #1D312C;
+  --ink-soft: #4F605A;
+  --brass: #A67E39;
+  --brass-soft: #E5D4B3;
+  --rose: #9E2A4D;
+  --rose-bg: #F5E3E8;
+  --teal: #23473F;
+  --teal-bg: #DCE6E2;
+  --olive: #556348;
+  --olive-bg: #E5EAD9;
+  --stitch: rgba(34, 62, 56, 0.22);
+  --shadow: 0 10px 28px rgba(29, 49, 44, 0.08);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #13221F;
+    --surface: #1A2D29;
+    --surface-alt: #223934;
+    --hero-bg: #0D1916;
+    --hero-ink: #F4ECE0;
+    --hero-muted: #AFC0B9;
+    --ink: #F1E9DC;
+    --ink-soft: #B5C2BC;
+    --brass: #D4AE6A;
+    --brass-soft: #423722;
+    --rose: #E57A9A;
+    --rose-bg: #3D202A;
+    --teal: #8BC2B4;
+    --teal-bg: #1E3B34;
+    --olive: #B5C79B;
+    --olive-bg: #293322;
+    --stitch: rgba(212, 174, 106, 0.25);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(166,126,57,0.03) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(34,62,56,0.025) 0 1px, transparent 1px 6px);
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+}
+
+/* Heirloom Frame Hero */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-radius: 26px;
+  padding: 20px 18px 18px;
+  position: relative;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--brass);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 20px;
+  border: 1px dashed rgba(212, 174, 106, 0.45);
+  pointer-events: none;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brass);
+  display: grid;
+  place-items: center;
+  background: rgba(247, 241, 231, 0.08);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--hero-muted);
+}
+
+.ring-box {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+}
+
+.ring-box svg {
+  width: 66px;
+  height: 66px;
+  transform: rotate(-90deg);
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--hero-ink);
+  line-height: 1.1;
+}
+
+.ring-label span {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--hero-muted);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.stat {
+  background: rgba(247, 241, 231, 0.08);
+  border: 1px solid rgba(212, 174, 106, 0.25);
+  border-radius: 14px;
+  padding: 9px 6px;
+  text-align: center;
+}
+
+.stat b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: #F9E5BF;
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--hero-muted);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-hero {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid rgba(212, 174, 106, 0.55);
+  background: rgba(247, 241, 231, 0.12);
+  color: var(--hero-ink);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn-hero:active { transform: scale(0.97); }
+.btn-hero.primary {
+  background: var(--brass);
+  color: #1A2420;
+  border-color: var(--brass);
+}
+
+/* Filters */
+.filters-wrap {
+  margin-top: 14px;
+  min-width: 0;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--stitch);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip:active { transform: scale(0.96); }
+.chip.active {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-color: var(--hero-bg);
+}
+
+/* Phase divider */
+.phase-head {
+  margin: 20px 2px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phase-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.phase-line {
+  flex: 1;
+  border-top: 1.5px dashed var(--stitch);
+}
+
+/* Grid for wide screens */
+.days-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .days-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Day Card */
+.day-card {
+  background: var(--surface);
+  border: 1.5px solid var(--stitch);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.day-card.today {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 2px rgba(166, 126, 57, 0.22), var(--shadow);
+}
+
+.day-card.completed {
+  background: color-mix(in srgb, var(--surface) 88%, var(--teal-bg));
+}
+
+.day-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  padding: 13px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: right;
+  cursor: pointer;
+  min-height: 60px;
+}
+
+.day-head:active { background: var(--surface-alt); }
+
+.day-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--brass);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.day-card.completed .day-num {
+  border-style: solid;
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #F7F1E7;
+}
+
+.day-num small {
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0.78;
+  line-height: 1;
+}
+
+.day-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.day-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.day-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.day-date {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.badge.reel { background: var(--rose-bg); color: var(--rose); }
+.badge.post { background: var(--teal-bg); color: var(--teal); }
+.badge.story { background: var(--olive-bg); color: var(--olive); }
+.badge.ready { background: var(--brass-soft); color: var(--ink); }
+.badge.today-tag { background: var(--brass); color: #192420; }
+
+.day-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 6px;
+}
+
+.chev {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.day-card.open .chev { transform: rotate(180deg); }
+
+/* Quick mini task dots inside collapsed card */
+.mini-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 12px;
+}
+
+.task-pill {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--stitch);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.task-pill:active { transform: scale(0.95); }
+
+.task-pill .box {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.8px solid var(--ink-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.task-pill.done {
+  background: var(--teal-bg);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.task-pill.done .box {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FBF7F0;
+}
+
+/* Expanded Detail */
+.day-body {
+  display: none;
+  border-top: 1.5px dashed var(--stitch);
+  padding: 14px;
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+}
+
+.day-card.open .day-body { display: block; }
+
+.detail-block {
+  margin-bottom: 12px;
+}
+
+.detail-block:last-child { margin-bottom: 0; }
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--brass);
+  margin-bottom: 4px;
+}
+
+.detail-text {
+  font-size: 13.5px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.copy-box {
+  background: var(--surface);
+  border: 1.5px solid var(--stitch);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  white-space: pre-line;
+  color: var(--ink);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.copy-hint {
+  margin: 6px 2px 0;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.note-input {
+  width: 100%;
+  min-height: 48px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1.5px solid var(--stitch);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 9px 11px;
+}
+
+.note-input:focus {
+  outline: none;
+  border-color: var(--brass);
+}
+
+/* Bottom assistant links */
+.help-card {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1.5px dashed var(--brass);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+
+.help-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.help-card p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.help-link {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease;
+}
+
+.help-link.alt {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1.5px solid var(--stitch);
+}
+
+.help-link:active { transform: scale(0.96); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border: 1.5px solid var(--brass);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 50;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* --- همراه مینی‌اپ تلگرام: نوار بازگشت و پیام درون‌صفحه‌ای --- */
+.tg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 12px 0;
+  padding-top: calc(10px + var(--tg-top, 0px) + env(safe-area-inset-top));
+  pointer-events: none;
+}
+.tg-home-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #1f2a2a;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent;
+}
+.tg-home-btn:active { transform: scale(0.96); }
+@media (prefers-color-scheme: dark) {
+  .tg-home-btn {
+    background: rgba(28, 38, 46, 0.78);
+    color: #eef3f2;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+.tg-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(18px);
+  max-width: min(90vw, 340px);
+  text-align: center;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(24, 36, 34, 0.94);
+  color: #ffffff;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, "Iranian Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.8;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  z-index: 90;
+}
+.tg-notice.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+<div class="tg-bar"><a class="tg-home-btn" href="../index.html" aria-label="بازگشت به منوی اپ‌ها">← منوی اپ‌ها</a></div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="brand-mark">
+        <div class="brand-seal" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4AE6A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V7"/>
+            <path d="M12 12c-3 0-5-2-5-5 3 0 5 2 5 5Z"/>
+            <path d="M12 10c3 0 5-2 5-5-3 0-5 2-5 5Z"/>
+            <circle cx="12" cy="12" r="9" stroke-dasharray="2.5 2.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>تقویم ۳۰ روزه شامادورا</h1>
+          <p class="hero-sub">@realshamadora · ۷ دی تا ۶ بهمن ۱۴۰۵</p>
+        </div>
+      </div>
+      <div class="ring-box" aria-label="درصد پیشرفت">
+        <svg viewBox="0 0 66 66">
+          <circle cx="33" cy="33" r="27" fill="none" stroke="rgba(247,241,231,0.16)" stroke-width="5.5"/>
+          <circle id="ringArc" cx="33" cy="33" r="27" fill="none" stroke="#D4AE6A" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65"/>
+        </svg>
+        <div class="ring-label"><b id="pctTxt">۰٪</b><span>تکمیل</span></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><b id="statDays">۰/۳۰</b><span>روز کامل</span></div>
+      <div class="stat"><b id="statReels">۰</b><span>ریلز</span></div>
+      <div class="stat"><b id="statPosts">۰</b><span>پست</span></div>
+      <div class="stat"><b id="statStories">۰</b><span>استوری</span></div>
+    </div>
+
+    <div class="hero-actions">
+      <button type="button" class="btn-hero primary" id="jumpTodayBtn">برو به امروز (۷ دی)</button>
+      <button type="button" class="btn-hero" id="expandNextBtn">باز کردن برنامه بعدی</button>
+    </div>
+  </section>
+
+  <div class="filters-wrap">
+    <div class="filters" role="tablist" aria-label="فیلتر روزها">
+      <button type="button" class="chip active" data-filter="all">همه (۳۰ روز)</button>
+      <button type="button" class="chip" data-filter="todo">انجام‌نشده</button>
+      <button type="button" class="chip" data-filter="reel">ریلز</button>
+      <button type="button" class="chip" data-filter="post">پست اسلایدی</button>
+      <button type="button" class="chip" data-filter="story">فقط استوری</button>
+    </div>
+  </div>
+
+  <div id="calendarRoot"></div>
+
+  <section class="help-card">
+    <h3>همراهت روی همین صفحه هستم</h3>
+    <p>هر روز که کپشن جدید، موزیک بی‌کلام اختصاصی یا تغییر برنامه خواستی، همون لحظه بگو برات آماده کنم.</p>
+    <div class="help-links">
+      <a class="help-link" href="#" data-tg-prompt="موزیک ریلز شامادورا بساز">موزیک ریلز جدید</a>
+      <a class="help-link alt" href="#" data-tg-prompt="بایو و هایلایت شامادورا">بایو و هایلایت</a>
+      <a class="help-link alt" href="#" data-tg-prompt="متن دایرکت فروش شامادورا">متن دایرکت فروش</a>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DAYS = [
+  // هفته ۱ · شروع تازه و معرفی برند
+  {
+    d: 1, dateFa: "دوشنبه ۷ دی", dateEn: "28 دسامبر", week: 1, phase: "هفته ۱ · شروع تازه و جلب نگاه",
+    title: "ریلز ۱: دسته گل موندگار", ready: true,
+    tasks: [
+      { id: "reel", label: "انتشار ریلز (۲۰:۰۰)", type: "reel" },
+      { id: "story", label: "۳ استوری امشب", type: "story" },
+      { id: "share", label: "ارسال لینک به ۵ آشنا", type: "story" }
+    ],
+    idea: "ویدیوی آماده ۱۲.۶ ثانیه‌ای (با موزیک ملو اختصاصی). روی ویدیو با فونت اینستاگرام بنویس: «این دسته گل هیچ‌وقت پژمرده نمی‌شه…» (ثانیه ۰–۳) و «شامادورا | دوخته شده با عشق» (ثانیه ۹–۱۲).",
+    copy: "این دسته گل قراره هیچ‌وقت پژمرده نشه.\nهر گل و برگش دونه به دونه با دست دوخته شده تا توی این قاب سبز و طلایی، همیشه یه تیکه گرما و امید توی خونه‌تون بمونه.\nشامادورا یعنی امید ♡\n\nبه نظرت این قاب بیشتر به کدوم گوشه خونه میاد؟\n#گلدوزی #قاب_گلدوزی #شماره_دوزی #هدیه_دستساز #شامادورا",
+    storyText: "استوری ۱ (نظرسنجی): امشب یه کار خیلی دلبر براتون می‌ذارم! ترکیب رنگش چطوره؟ [گل‌بهی و سبز / باید ببینمش!]\nاستوری ۲: شیر کردن ریلز امشب با متن «این دسته گل قراره هیچ‌وقت پژمرده نشه…»\nاستوری ۳: عکس قاب آماده با متن «برای هدیه هم بسته‌بندی شیک می‌شه — خواستی بنویس قاب ♡»"
+  },
+  {
+    d: 2, dateFa: "سه‌شنبه ۸ دی", dateEn: "29 دسامبر", week: 1,
+    title: "استوری تعامل و انتخاب رنگ",
+    tasks: [
+      { id: "story", label: "استوری نظرسنجی", type: "story" },
+      { id: "dm", label: "جواب کامنت/دایرکت‌ها", type: "story" }
+    ],
+    idea: "بدون پست فید — فقط ۲ استوری سبک از ۲ تا نخ رنگی کنار هم یا کلوزآپ کوک‌ها برای بالا نگه داشتن تعامل.",
+    copy: "قاب بعدی رو با چه تمی بدوزم؟\nگزینه ۱: گل و برگ مینیمال\nگزینه ۲: اسم و تاریخ هدیه",
+    storyText: "«شما بیشتر کدوم مدل رو برای هدیه دوست دارید؟» + استیکر نظرسنجی + استیکر ری‌اکشن قلب."
+  },
+  {
+    d: 3, dateFa: "چهارشنبه ۹ دی", dateEn: "30 دسامبر", week: 1, ready: true,
+    title: "پست اسلایدی ۴ تایی قاب رز",
+    tasks: [
+      { id: "post", label: "انتشار پست ۴ تایی (۲۰:۰۰)", type: "post" },
+      { id: "story", label: "استوری معرفی پست", type: "story" }
+    ],
+    idea: "۴ عکس آماده‌شده (لینن کرم، سنگ گچ، کلوزآپ کوک‌ها، زاویه سه‌بعدی). قبل از انتشار اسکن کیوآرکد کارت را سریع تست کن.",
+    copy: "یه نگاه نزدیک‌تر به این دسته گل موندگار ♡\nتوی این ۴ عکس هم ترکیب رنگ نخ‌ها مشخصه، هم برجستگی گل‌های رز و جزئیات قاب سبز و طلایی.\nاگه دوست داری یه کار شبیه این به‌صورت اختصاصی با رنگ یا طرح دلخواه خودت دوخته بشه، دایرکت پیام بده یا کامنت بذار «سفارش».\n#گلدوزی #قاب_گلدوزی #شماره_دوزی #هدیه_خاص #شامادورا",
+    storyText: "اسلاید ۱ رو بذار استوری و بنویس: «از نزدیک‌تر هم ببینیدش — اسلاید ۳ رو از دست ندید!»"
+  },
+  {
+    d: 4, dateFa: "پنج‌شنبه ۱۰ دی", dateEn: "31 دسامبر", week: 1,
+    title: "استوری معرفی سفارش محدود",
+    tasks: [
+      { id: "story", label: "۲ استوری ظرفیت دی‌ماه", type: "story" },
+      { id: "bio", label: "چک کردن بایو و هایلایت", type: "story" }
+    ],
+    idea: "یک استوری تمیز برای جا انداختن اینکه سفارش‌های دست‌ساز ظرفیت محدود دارند (فشار فروش ملایم و شیک).",
+    copy: "برای سفارش‌های دی‌ماه ظرفیت محدوده چون هر قاب تماماً با دست دوخته می‌شه.\nاگه برای تولد یا سالگرد بهمن‌ماه هدیه می‌خوای، از الان رزرو کن ♡",
+    storyText: "استوری ۱: عکس میز کارت/نخ‌ها + متن بالا.\nاستوری ۲: استیکر سؤال: «برای چه مناسبتی بیشتر هدیه می‌گیرید؟»"
+  },
+  {
+    d: 5, dateFa: "جمعه ۱۱ دی", dateEn: "1 ژانویه", week: 1,
+    title: "ریلز ۲: آرامش ۱۰ ثانیه‌ای دوخت",
+    tasks: [
+      { id: "reel", label: "فیلم کوتاه و انتشار ریلز", type: "reel" },
+      { id: "story", label: "استوری اشتراک ریلز", type: "story" }
+    ],
+    idea: "۸ تا ۱۰ ثانیه کلوزآپ از رد کردن نخ و سوزن توی پارچه با صدای واقعی دوخت (ASMR) — نور کنار پنجره عالیه!",
+    copy: "۱۰ ثانیه آرامش وسط شلوغی جمعه…\nهر کوک یعنی یه نفس عمیق و یه ذره امید بیشتر.\nتو هم به صداهای آروم کاردستی علاقه داری؟\n#آرامش #گلدوزی_با_دست #شماره_دوزی #شامادورا",
+    storyText: "ریلز رو استوری کن و بنویس: «با صدا ببینیدش، حسش خیلی خوبه ♡»"
+  },
+  {
+    d: 6, dateFa: "شنبه ۱۲ دی", dateEn: "2 ژانویه", week: 1,
+    title: "استوری سبک آخر هفته و نظرسنجی",
+    tasks: [
+      { id: "story", label: "استوری چیدن نخ‌ها", type: "story" }
+    ],
+    idea: "عکس سریع از بوبین‌های نخ یا قیچی روی میز — نشون می‌ده پیج زنده و فعاله.",
+    copy: "شنبه رو با کدوم پالت رنگی شروع کنیم؟\nگرم و پاییزی / صورتی و سبز ملایم",
+    storyText: "یه عکس از میز کار + نظرسنجی رنگی."
+  },
+  {
+    d: 7, dateFa: "یکشنبه ۱۳ دی", dateEn: "3 ژانویه", week: 1,
+    title: "ریلز ۳: مقایسه ۲ تا رنگ قاب یا نخ",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز ۶–۱۰ ثانیه", type: "reel" },
+      { id: "story", label: "استوری رأی‌گیری", type: "story" }
+    ],
+    idea: "نشون دادن دو انتخاب کنار هم (مثلاً قاب چوبی vs سبز-طلایی، یا دو طیف نخ). آدم‌ها عاشق نظر دادنن!",
+    copy: "اگه قرار بود یکی از این دو تا روی میزت باشه، کدوم رو انتخاب می‌کردی؟ ۱ یا ۲؟\nنظرت مستقیم توی طرح بعدی استفاده می‌شه!\n#دکور_خانه #قاب_گلدوزی #هدیه_هنری #شامادورا",
+    storyText: "نظرسنجی مستقیم ۱ یا ۲ روی استوری."
+  },
+
+  // هفته ۲ · ساخت اعتماد و نمایش کیفیت
+  {
+    d: 8, dateFa: "دوشنبه ۱۴ دی", dateEn: "4 ژانویه", week: 2, phase: "هفته ۲ · اعتماد، جزئیات و پشت کار",
+    title: "استوری پاسخ به سؤال پرتکرار",
+    tasks: [
+      { id: "story", label: "۲ استوری «زمان و ارسال»", type: "story" }
+    ],
+    idea: "توضیح کوتاه اینکه هر قاب چند روز زمان می‌بره، چطور ارسال می‌شه و میشه طرح اختصاصی سفارش داد.",
+    copy: "خیلی‌ها می‌پرسن آماده‌سازی هر قاب چقدر طول می‌کشه: بسته به جزئیات طرح، بین ۵ تا ۱۰ روز کاری با عشق دوخته و بسته‌بندی می‌شه ♡",
+    storyText: "این دو استوری رو ذخیره کن توی هایلایت «ثبت سفارش»."
+  },
+  {
+    d: 9, dateFa: "سه‌شنبه ۱۵ دی", dateEn: "5 ژانویه", week: 2,
+    title: "ریلز ۴: پشتِ کار تمیز",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز پشت کار", type: "reel" },
+      { id: "story", label: "استوری «کیفیت واقعی»", type: "story" }
+    ],
+    idea: "۸ تا ۱۲ ثانیه چرخوندن قاب از رو به پشت و نشون دادن فینیش تمیز. این ویدیو برای خریدارها فوق‌العاده اعتمادسازه!",
+    copy: "زیبایی یه کار دست‌ساز فقط جلوی قاب نیست؛ پشت کار هم باید همین‌قدر تمیز و موندگار باشه.\nشما هم موقع خرید به این جزئیات دقت می‌کنید؟\n#کیفیت #گلدوزی #هدیه_موندگار #شامادورا",
+    storyText: "«تا حالا پشت یه قاب گلدوزی رو دیده بودید؟» + استیکر ری‌اکشن."
+  },
+  {
+    d: 10, dateFa: "چهارشنبه ۱۶ دی", dateEn: "6 ژانویه", week: 2,
+    title: "استوری «این قاب برای کی خوبه؟»",
+    tasks: [
+      { id: "story", label: "استوری پیشنهاد هدیه", type: "story" }
+    ],
+    idea: "کمک کن مخاطب خرید رو توی ذهنش تصویرسازی کنه: هدیه تولد دوست، هدیه خونه نو، سالگرد، اتاق کودک.",
+    copy: "۳ مناسبت که یه قاب گلدوزی همیشه بهترین هدیه‌شه:\n• خونه نو (همیشه جلوی چشمه)\n• تولد یه دوست خاص\n• سالگرد و تاریخ‌های یادگاری",
+    storyText: "آخرش بنویس: «برای مشاوره طرح و رنگ دایرکت بازه ♡»"
+  },
+  {
+    d: 11, dateFa: "پنج‌شنبه ۱۷ دی", dateEn: "7 ژانویه", week: 2,
+    title: "پست اسلایدی: چطور سفارش بدیم؟",
+    tasks: [
+      { id: "post", label: "پست راهنمای سفارش", type: "post" },
+      { id: "story", label: "استوری راهنما", type: "story" }
+    ],
+    idea: "۳ تا ۴ عکس تمیز: ۱. انتخاب طرح/رنگ ۲. انتخاب قاب ۳. تأیید نهایی و ارسال با بسته‌بندی هدیه.",
+    copy: "سفارش قاب اختصاصی از شامادورا خیلی ساده‌ست:\n۱. ایده‌ت یا مناسبتت رو توی دایرکت بگو\n۲. پالت رنگ و سایز قاب رو با هم انتخاب می‌کنیم\n۳. عکس نهایی رو قبل از بسته‌بندی می‌بینی و با عشق ارسال می‌شه.\nبرای شروع کلمه «راهنما» رو کامنت کن ♡\n#سفارش_گلدوزی #هدیه_شخصی_سازی_شده #شامادورا",
+    storyText: "ذخیره‌ش کن توی هایلایت «ثبت سفارش»!"
+  },
+  {
+    d: 12, dateFa: "جمعه ۱۸ دی", dateEn: "8 ژانویه", week: 2,
+    title: "ریلز ۵: معرفی کارت و اسم شامادورا",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز داستان برند", type: "reel" },
+      { id: "story", label: "استوری پشت‌صحنه", type: "story" }
+    ],
+    idea: "کلوزآپ از کارت «شامادورا یعنی امید» کنار قاب و نخ‌ها + موزیک ملو.",
+    copy: "می‌دونستی شامادورا یعنی امید؟\nدوست دارم هر قابی که از این میز می‌ره توی یه خونه دیگه، همون حس خوب و امید رو با خودش ببره.\nشامادورا | من با عشق بهت امید می‌دم ♡\n#برند_ایرانی #کسب_و_کار_کوچک #شامادورا",
+    storyText: "یه سؤال صمیمی: «شما هم اسم پیج‌ها و معناشون براتون مهمه؟»"
+  },
+  {
+    d: 13, dateFa: "شنبه ۱۹ دی", dateEn: "9 ژانویه", week: 2,
+    title: "استوری نزدیک کردن دایره خرید",
+    tasks: [
+      { id: "story", label: "استوری نظرسنجی بودجه/سایز", type: "story" }
+    ],
+    idea: "بپرس دنبال چه سایز قابی بیشتر هستن (مینی رومیزی یا دیواری بزرگ) تا بدونی چی بسازی که زود فروش بره.",
+    copy: "بیشتر طرفدار قاب‌های کوچولوی رومیزی هستید یا قاب‌های بزرگ دیواری؟",
+    storyText: "با استیکر نظرسنجی: [مینی رومیزی / بزرگ دیواری]"
+  },
+  {
+    d: 14, dateFa: "یکشنبه ۲۰ دی", dateEn: "10 ژانویه", week: 2,
+    title: "ریلز ۶: ایده‌ هدیه اسم یا تاریخ",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز ایده هدیه", type: "reel" },
+      { id: "story", label: "استوری دعوت به دایرکت", type: "story" }
+    ],
+    idea: "ویدیوی کوتاه با کپشن و متن روی ویدیو که مستقیم روی «هدیه شخصی‌سازی‌شده» دست می‌گذاره.",
+    copy: "اگه دنبال یه هدیه‌ای هستی که توی هیچ مغازه دیگه‌ای پیدا نشه، یه قاب با اسم، تاریخ یا گل مورد علاقه خودش همیشه ماندگاره.\nبرای مشاوره و ثبت سفارش، کلمه «هدیه» رو بنویس ♡\n#هدیه_تولد #هدیه_سالگرد #قاب_اسم #شامادورا",
+    storyText: "این ریلز رو استوری کن و روش بنویس: «یه ایده موندگار برای تولد بهمن‌ماهی‌ها!»"
+  },
+
+  // هفته ۳ · داستان، شماره‌دوزی و فروش نرم
+  {
+    d: 15, dateFa: "دوشنبه ۲۱ دی", dateEn: "11 ژانویه", week: 3, phase: "هفته ۳ · هدیه، داستان و اعتماد اجتماعی",
+    title: "استوری شمارش معکوس سفارش‌های بهمن",
+    tasks: [
+      { id: "story", label: "استوری یادآوری بهمن‌ماهی‌ها", type: "story" }
+    ],
+    idea: "۱۰ روز مونده به بهمن — الان وقت تبلیغ هدیه تولد بهمن‌ماهی‌هاست!",
+    copy: "اگه تولد یه عزیز بهمن‌ماهی نزدیکه، برای اینکه قاب اختصاصیش به‌موقع برسه، همین هفته سفارشش رو ثبت کن ♡",
+    storyText: "بپرس: «تولدت کیه؟ یا یه بهمن‌ماهی دوست‌داشتنی توی زندگیت هست؟»"
+  },
+  {
+    d: 16, dateFa: "سه‌شنبه ۲۲ دی", dateEn: "12 ژانویه", week: 3,
+    title: "ریلز ۷: از نخ‌های خام تا قاب آماده",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز قبل و بعد", type: "reel" },
+      { id: "story", label: "استوری نتیجه کار", type: "story" }
+    ],
+    idea: "تبدیل ۲ ثانیه اول (کلاف‌های نخ و پارچه سفید) به تصویر قاب تکمیل‌شده روی لینن.",
+    copy: "همه‌چیز از چند تا کلاف نخ رنگی و یه تیکه پارچه ساده شروع می‌شه…\nو وقتی تموم می‌شه، تبدیل به یه یادگاری موندگار می‌شه.\n#قبل_و_بعد #گلدوزی_برزیلی #شماره_دوزی #شامادورا",
+    storyText: "استوری: «قشنگ‌ترین قسمت کار از نظر تو کدومه؟»"
+  },
+  {
+    d: 17, dateFa: "چهارشنبه ۲۳ دی", dateEn: "13 ژانویه", week: 3,
+    title: "استوری نزدیک به فروش مستقیم",
+    tasks: [
+      { id: "story", label: "استوری عکس کار موجود + قیمت یا دعوت", type: "story" }
+    ],
+    idea: "کارهایی که آماده تحویل داری رو دقیق با سایز و وضعیت «آماده ارسال» معرفی کن.",
+    copy: "این کار آماده ارساله (تک‌نسخه) — برای دریافت قیمت و عکس‌های بیشتر بنویس «موجود».",
+    storyText: "اگه قیمت شفاف بذاری، معمولاً دایرکت‌های جدی‌تر و آماده خرید میاد!"
+  },
+  {
+    d: 18, dateFa: "پنج‌شنبه ۲۴ دی", dateEn: "14 ژانویه", week: 3,
+    title: "پست اسلایدی: گلدوزی یا شماره‌دوزی؟",
+    tasks: [
+      { id: "post", label: "پست مقایسه دو سبک", type: "post" },
+      { id: "story", label: "استوری نظرسنجی", type: "story" }
+    ],
+    idea: "تفاوت بافت برجسته گلدوزی و نظم پیکسلی شماره‌دوزی در ۲–۳ اسلاید نزدیک — هم آموزنده، هم سیو می‌شه!",
+    copy: "خیلی‌ها فرق گلدوزی و شماره‌دوزی رو می‌پرسن:\nتوی گلدوزی گل‌ها و برگ‌ها برجسته و آزادترن؛ توی شماره‌دوزی همه‌چیز با ضربدرهای دقیق و منظم شکل می‌گیره.\nتو کدوم سبک رو بیشتر می‌پسندی؟\n#آموزش_گلدوزی #شماره_دوزی #هنردست #شامادورا",
+    storyText: "با استیکر نظرسنجی: [گلدوزی برجسته / شماره‌دوزی دقیق]"
+  },
+  {
+    d: 19, dateFa: "جمعه ۲۵ دی", dateEn: "15 ژانویه", week: 3,
+    title: "ریلز ۸: بسته‌بندی و جزئیات ارسال",
+    tasks: [
+      { id: "reel", label: "فیلم بسته‌بندی و انتشار", type: "reel" },
+      { id: "story", label: "استوری حس باز کردن هدیه", type: "story" }
+    ],
+    idea: "گذاشتن قاب توی کاغذ پوستی، کارت شامادورا، ربان — ۱۰ ثانیه! این ریلز بیشترین حس «قابل هدیه بودن» رو می‌ده.",
+    copy: "موقع هدیه دادن، بسته‌بندی نصف ماجراست…\nهر قاب شامادورا این‌طوری با کارت و عشق آماده می‌شه که مستقیم بره دست صاحبش.\n#بسته_بندی #هدیه_شیک #آنباکسینگ #شامادورا",
+    storyText: "ریلز رو استوری کن و بنویس: «آماده برای هدیه دادن ♡»"
+  },
+  {
+    d: 20, dateFa: "شنبه ۲۶ دی", dateEn: "16 ژانویه", week: 3,
+    title: "استوری سؤال از مخاطب",
+    tasks: [
+      { id: "story", label: "استیکر باکس سؤال", type: "story" }
+    ],
+    idea: "باکس سؤال: «اگه یه جمله کوتاه روی یه قاب گلدوزی می‌شد بدوزی، چی می‌نوشتی؟» — پر از ایده فروش آینده!",
+    copy: "اگه یه جمله کوتاه می‌شد روی یه قاب گلدوزی بدوزی، چی انتخاب می‌کردی؟",
+    storyText: "جواب‌های باحال رو فردا توی استوری بذار!"
+  },
+  {
+    d: 21, dateFa: "یکشنبه ۲۷ دی", dateEn: "17 ژانویه", week: 3,
+    title: "ریلز ۹: ۳ نکته نگهداری از قاب گلدوزی",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز کوتاه آموزشی", type: "reel" },
+      { id: "story", label: "استوری ذخیره کن!", type: "story" }
+    ],
+    idea: "متن ساده روی ویدیوی قاب: ۱. دور از آفتاب مستقیم ۲. بدون شستن با دستمال مرطوب ۳. گردگیری نرم.",
+    copy: "برای اینکه قاب گلدوزیت سال‌ها مثل روز اول بمونه:\n۱. دور از نور مستقیم آفتاب نگه دار\n۲. با یه برس خیلی نرم گردگیریش کن\n۳. توی جای مرطوب نذارش\nاین پست رو سیو کن که گمش نکنی ♡\n#نگهداری_گلدوزی #قاب_شماره_دوزی #شامادورا",
+    storyText: "استوری: «یه نکته مهم برای کسایی که قاب گلدوزی دارن!»"
+  },
+
+  // هفته ۴ · تبدیل بازدید به سفارش واقعی
+  {
+    d: 22, dateFa: "دوشنبه ۲۸ دی", dateEn: "18 ژانویه", week: 4, phase: "هفته ۴ · جمع‌بندی، پیشنهاد شفاف و سفارش",
+    title: "استوری جواب‌های باکس سؤال",
+    tasks: [
+      { id: "story", label: "استوری بازنشر نظرها", type: "story" }
+    ],
+    idea: "جمله‌های قشنگی که مخاطب‌ها پیشنهاد دادن رو استوری کن — حس صمیمیت و اجتماع کوچیک می‌سازه.",
+    copy: "عاشق این ایده‌هایی شدم که نوشتید! یکی‌دوتاش رو حتماً می‌خوام بدوزم ♡",
+    storyText: "«اگه می‌خوای دقیقاً همون جمله برای خودت دوخته بشه، دایرکت بده.»"
+  },
+  {
+    d: 23, dateFa: "سه‌شنبه ۲۹ دی", dateEn: "19 ژانویه", week: 4,
+    title: "ریلز ۱۰: چرا یه قاب چند روز طول می‌کشه؟",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز ارزش کار", type: "reel" },
+      { id: "story", label: "استوری ارزش هنر دست", type: "story" }
+    ],
+    idea: "چند کات سریع از کلوزآپ کوک‌ها + عدد تقریبی ساعت کار واقعی (مثلاً ۸–۱۲ ساعت). کمک می‌کنه مشتری به قیمتت احترام بذاره!",
+    copy: "شاید روی عکس یه قاب کوچیک دیده بشه، اما پشتش ساعت‌ها حوصله، چیدن رنگ و دونه به دونه کوک زدن هست.\nوقتی کار دست می‌خری، یه تیکه زمان و عشق واقعی می‌خری.\n#حمایت_از_هنر #کار_دست #ارزش_هنر #شامادورا",
+    storyText: "استوری: «قدردان هر کسی هستم که کار دست رو با دل می‌فهمه ♡»"
+  },
+  {
+    d: 24, dateFa: "چهارشنبه ۳۰ دی", dateEn: "20 ژانویه", week: 4,
+    title: "استوری مرور سفارش‌های باقی‌مانده",
+    tasks: [
+      { id: "story", label: "استوری ظرفیت آخر دی", type: "story" }
+    ],
+    idea: "یادآوری دوستانه که ظرفیت جدید بهمن داره باز می‌شه و می‌تونن اولویت بگیرن.",
+    copy: "پیش‌رزرو قاب‌های بهمن‌ماه بازه — فقط [X] جای خالی داریم.",
+    storyText: "اگه دوتا سفارش هم گرفته باشی یا برای خودت نمونه جدید بزنی، همین رو دقیق بنویس."
+  },
+  {
+    d: 25, dateFa: "پنج‌شنبه ۱ بهمن", dateEn: "21 ژانویه", week: 4,
+    title: "پست اسلایدی: ویترین کارهای آماده / منتخب",
+    tasks: [
+      { id: "post", label: "پست ویترین فروش", type: "post" },
+      { id: "story", label: "استوری معرفی ویترین", type: "story" }
+    ],
+    idea: "بهترین عکس‌های قاب‌ها و جزئیاتت رو توی یک کاروسل ویترینی بذار و پین کن بالای پیج!",
+    copy: "اینم گوشه‌ای از قاب‌های شامادورا که آماده و قابل سفارشن ♡\nسایز، رنگ نخ و نوع قاب رو می‌تونید طبق سلیقه خودتون تغییر بدید.\nبرای دیدن جزئیات و قیمت هر مدل، شماره اسلایدش رو دایرکت بفرستید!\n#گلدوزی #هدیه_بهمن #قاب_هدیه #شامادورا",
+    storyText: "یادت نره بعد از انتشار، این پست رو **Pin** کنی بالای پیجت."
+  },
+  {
+    d: 26, dateFa: "جمعه ۲ بهمن", dateEn: "22 ژانویه", week: 4,
+    title: "ریلز ۱۱: تایم‌لپس کوتاه دوخت",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز تایم‌لپس", type: "reel" },
+      { id: "story", label: "استوری آخر هفته", type: "story" }
+    ],
+    idea: "حتی ۱۰ دقیقه از دوخت واقعی رو با گوشی ثابت فیلم بگیر و بذارش روی سرعت 8x تا ۱۰ ثانیه بشه!",
+    copy: "دیدن پر شدن یه طرح توی ۱۰ ثانیه عجیب حال آدم رو خوب می‌کنه!\nاینم یه تیکه از روزای آروم من کنار نخ‌ها.\n#تایم_لپس #گلدوزی #آرامش #شامادورا",
+    storyText: "شیر کردن ریلز + «کی حال می‌کنه با دیدن تایم‌لپس کاردستی؟»"
+  },
+  {
+    d: 27, dateFa: "شنبه ۳ بهمن", dateEn: "23 ژانویه", week: 4,
+    title: "استوری رضایت / بازخورد یا پشت‌صحنه",
+    tasks: [
+      { id: "story", label: "استوری اعتمادسازی", type: "story" }
+    ],
+    idea: "اگه حتی یه پیام تعریف یا عکس قدیمی از مشتری/دوست داری بذارش استوری! اگه نداری، یه یادداشت دست‌نویس کوتاه روی کارت شامادورا نشون بده.",
+    copy: "این لبخندا و پیامای پرمهر دلیل اصلی ادامه دادن شامادوراست ♡",
+    storyText: "ذخیره توی هایلایت «رضایت شما»!"
+  },
+  {
+    d: 28, dateFa: "یکشنبه ۴ بهمن", dateEn: "24 ژانویه", week: 4,
+    title: "ریلز ۱۲: چیدمان قاب روی دیوار یا میز",
+    tasks: [
+      { id: "reel", label: "انتشار ریلز لایف‌استایل", type: "reel" },
+      { id: "story", label: "استوری دکور", type: "story" }
+    ],
+    idea: "قاب رو کنار یه ماگ چای، کتاب یا گلدون بذار و یه ویدیوی آرام ۸ ثانیه‌ای بگیر تا خریدار توی خونه خودش تصورش کنه!",
+    copy: "وقتی یه کار دست‌ساز میاد کنار میز و کتاب و نور صبح… فضای کل اتاق گرم‌تر می‌شه.\nتو اگه این قاب رو داشتی، کجا می‌ذاشتیش؟\n#دکوراسیون #چیدمان_منزل #قاب_گلدوزی #شامادورا",
+    storyText: "نظرسنجی: [روی میز کنار کتاب / روی دیوار]"
+  },
+  {
+    d: 29, dateFa: "دوشنبه ۵ بهمن", dateEn: "25 ژانویه", week: 4,
+    title: "استوری «پیشنهاد ویژه پایان ماه اول»",
+    tasks: [
+      { id: "story", label: "استوری پیشنهاد شفاف", type: "story" }
+    ],
+    idea: "مثلاً «ارسال رایگان» یا «کارت تبریک دست‌نویس رایگان» برای ۳ سفارش اولی که تا پایان هفته ثبت می‌شن.",
+    copy: "تا آخر هفته، روی ۳ سفارش بعدی بسته‌بندی هدیه و کارت تبریک اختصاصی رایگان همراه قابه ♡ برای رزرو بنویس «هدیه».",
+    storyText: "یه آفر کوچیک بدون تخفیف زدن روی ارزش کار دست!"
+  },
+  {
+    d: 30, dateFa: "سه‌شنبه ۶ بهمن", dateEn: "26 ژانویه", week: 4,
+    title: "مرور ۳۰ روزه و انتخاب برنده ماه!",
+    tasks: [
+      { id: "post", label: "پست/ریلز گلچین ماه", type: "post" },
+      { id: "story", label: "چک آمار Insights و برنامه‌ریزی", type: "story" }
+    ],
+    idea: "توی Insights نگاه کن کدوم ریلز بیشترین بازدید و سیو رو گرفت — همون سبک رو توی ماه دوم دوبرابر می‌سازیم!",
+    copy: "یک ماه پر از نخ، رنگ، امید و پیام‌های قشنگتون گذشت.\nممنون که کنار شامادورا هستید ♡\nبیشترین طرحی که این ماه دوست داشتید کدوم بود؟\n#شامادورا #گلدوزی #شماره_دوزی #ماه_اول",
+    storyText: "آمار ۳ تا ریلز برترت رو برام بفرست تا برنامه ماه دوم رو دقیق‌تر و پرفروش‌تر بچینم!"
+  }
+];
+
+const TO_FA = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const TOTAL_TASKS = DAYS.reduce((s, d) => s + d.tasks.length, 0);
+const CIRC = 2 * Math.PI * 27;
+let activeFilter = "all";
+let openDay = 1; // default expand Day 1 so she sees useful copy immediately
+
+function tKey(d, tid) { return `sh_d${d}_${tid}`; }
+function nKey(d) { return `sh_note_d${d}`; }
+function isDone(d, tid) { return localStorage.getItem(tKey(d, tid)) === "1"; }
+function setDone(d, tid, val) {
+  if (val) localStorage.setItem(tKey(d, tid), "1");
+  else localStorage.removeItem(tKey(d, tid));
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+function dayMatchesFilter(day) {
+  const allDone = day.tasks.every(t => isDone(day.d, t.id));
+  if (activeFilter === "all") return true;
+  if (activeFilter === "todo") return !allDone;
+  if (activeFilter === "reel") return day.tasks.some(t => t.type === "reel");
+  if (activeFilter === "post") return day.tasks.some(t => t.type === "post");
+  if (activeFilter === "story") return !day.tasks.some(t => t.type === "reel" || t.type === "post");
+  return true;
+}
+
+function updateStats() {
+  let doneTasks = 0, doneDays = 0, doneReels = 0, donePosts = 0, doneStories = 0;
+  for (const day of DAYS) {
+    let dayAll = true;
+    for (const t of day.tasks) {
+      if (isDone(day.d, t.id)) {
+        doneTasks++;
+        if (t.type === "reel") doneReels++;
+        if (t.type === "post") donePosts++;
+        if (t.type === "story") doneStories++;
+      } else {
+        dayAll = false;
+      }
+    }
+    if (dayAll) doneDays++;
+  }
+  const pct = TOTAL_TASKS ? Math.round((doneTasks / TOTAL_TASKS) * 100) : 0;
+  document.getElementById("pctTxt").textContent = TO_FA(pct) + "٪";
+  document.getElementById("ringArc").style.strokeDashoffset = String(CIRC * (1 - pct / 100));
+  document.getElementById("statDays").textContent = `${TO_FA(doneDays)}/${TO_FA(30)}`;
+  document.getElementById("statReels").textContent = TO_FA(doneReels);
+  document.getElementById("statPosts").textContent = TO_FA(donePosts);
+  document.getElementById("statStories").textContent = TO_FA(doneStories);
+}
+
+function render() {
+  const root = document.getElementById("calendarRoot");
+  root.innerHTML = "";
+  const visible = DAYS.filter(dayMatchesFilter);
+  if (!visible.length) {
+    root.innerHTML = '<div class="help-card"><h3>همه این بخش انجام شده!</h3><p>فیلتر «همه» رو بزن تا کل برنامه ۳۰ روزه رو ببینی.</p></div>';
+    updateStats();
+    return;
+  }
+
+  let currentWeek = null;
+  let grid = null;
+
+  for (const day of visible) {
+    if (activeFilter === "all" && day.week !== currentWeek) {
+      currentWeek = day.week;
+      const ph = document.createElement("div");
+      ph.className = "phase-head";
+      const label = day.phase || `هفته ${TO_FA(day.week)}`;
+      ph.innerHTML = `<h2>${label}</h2><div class="phase-line"></div>`;
+      root.appendChild(ph);
+      grid = document.createElement("div");
+      grid.className = "days-grid";
+      root.appendChild(grid);
+    } else if (!grid) {
+      grid = document.createElement("div");
+      grid.className = "days-grid";
+      root.appendChild(grid);
+    }
+
+    const doneCount = day.tasks.filter(t => isDone(day.d, t.id)).length;
+    const isCompleted = doneCount === day.tasks.length;
+    const isOpen = openDay === day.d;
+
+    const card = document.createElement("article");
+    card.className = "day-card" + (day.d === 1 ? " today" : "") + (isCompleted ? " completed" : "") + (isOpen ? " open" : "");
+    card.id = `day-${day.d}`;
+
+    const badges = [];
+    if (day.d === 1) badges.push('<span class="badge today-tag">امروز</span>');
+    if (day.ready) badges.push('<span class="badge ready">محتوا آماده</span>');
+    if (day.tasks.some(t => t.type === "reel")) badges.push('<span class="badge reel">ریلز</span>');
+    else if (day.tasks.some(t => t.type === "post")) badges.push('<span class="badge post">پست</span>');
+    else badges.push('<span class="badge story">استوری</span>');
+
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "day-head";
+    head.setAttribute("aria-expanded", String(isOpen));
+    head.innerHTML = `
+      <div class="day-num"><small>روز</small>${TO_FA(day.d)}</div>
+      <div class="day-main">
+        <div class="day-title-row">
+          <span class="day-title">${day.title}</span>
+          ${badges.join("")}
+        </div>
+        <div class="day-date">${day.dateFa} · ${day.dateEn}</div>
+      </div>
+      <div class="day-meta">
+        <span>${TO_FA(doneCount)}/${TO_FA(day.tasks.length)}</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    `;
+    head.addEventListener("click", () => {
+      openDay = openDay === day.d ? null : day.d;
+      render();
+    });
+    card.appendChild(head);
+
+    // Quick task pills (always tappable without opening!)
+    const mini = document.createElement("div");
+    mini.className = "mini-tasks";
+    for (const t of day.tasks) {
+      const done = isDone(day.d, t.id);
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "task-pill" + (done ? " done" : "");
+      pill.setAttribute("aria-pressed", String(done));
+      pill.innerHTML = `<span class="box">${done ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ""}</span><span>${t.label}</span>`;
+      pill.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const next = !isDone(day.d, t.id);
+        setDone(day.d, t.id, next);
+        showToast(next ? "ثبت شد!" : "برداشته شد");
+        render();
+      });
+      mini.appendChild(pill);
+    }
+    card.appendChild(mini);
+
+    // Expanded body
+    const body = document.createElement("div");
+    body.className = "day-body";
+
+    const b1 = document.createElement("div");
+    b1.className = "detail-block";
+    b1.innerHTML = `<div class="detail-label">چی بسازی / چطور بذاری</div><p class="detail-text">${day.idea}</p>`;
+    body.appendChild(b1);
+
+    const b2 = document.createElement("div");
+    b2.className = "detail-block";
+    b2.innerHTML = `<div class="detail-label">متن / کپشن آماده</div><div class="copy-box"></div><p class="copy-hint">برای کپی، روی متن بالا نگه دار و کپی رو بزن.</p>`;
+    b2.querySelector(".copy-box").textContent = day.copy;
+    body.appendChild(b2);
+
+    if (day.storyText) {
+      const b3 = document.createElement("div");
+      b3.className = "detail-block";
+      b3.innerHTML = `<div class="detail-label">پیشنهاد استوری</div><p class="detail-text" style="white-space:pre-line">${day.storyText}</p>`;
+      body.appendChild(b3);
+    }
+
+    const b4 = document.createElement("div");
+    b4.className = "detail-block";
+    b4.innerHTML = `<div class="detail-label">یادداشت خودت برای این روز</div>`;
+    const note = document.createElement("textarea");
+    note.className = "note-input";
+    note.placeholder = "مثلاً: ساعت انتشار، تعداد دایرکت، ایده بعدی...";
+    note.value = localStorage.getItem(nKey(day.d)) || "";
+    let timer;
+    note.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const val = note.value.trim();
+        if (val) localStorage.setItem(nKey(day.d), note.value);
+        else localStorage.removeItem(nKey(day.d));
+      }, 300);
+    });
+    b4.appendChild(note);
+    body.appendChild(b4);
+
+    card.appendChild(body);
+    grid.appendChild(card);
+  }
+
+  updateStats();
+}
+
+document.querySelectorAll(".chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById("jumpTodayBtn").addEventListener("click", () => {
+  activeFilter = "all";
+  openDay = 1;
+  document.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+  render();
+  const el = document.getElementById("day-1");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("expandNextBtn").addEventListener("click", () => {
+  const next = DAYS.find(d => !d.tasks.every(t => isDone(d.d, t.id)));
+  if (!next) { showToast("کل ۳۰ روز تکمیل شد!"); return; }
+  activeFilter = "all";
+  openDay = next.d;
+  document.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+  render();
+  const el = document.getElementById(`day-${next.d}`);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+render();
+</script>
+<script>
+(function () {
+  function initTg() {
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        var wa = window.Telegram.WebApp;
+        wa.ready();
+        wa.expand();
+        var top = 0;
+        if (wa.safeAreaInset && typeof wa.safeAreaInset.top === "number") top += wa.safeAreaInset.top;
+        if (wa.contentSafeAreaInset && typeof wa.contentSafeAreaInset.top === "number") top += wa.contentSafeAreaInset.top;
+        if (top > 0) document.documentElement.style.setProperty("--tg-top", top + "px");
+      }
+    } catch (e) {}
+  }
+  initTg();
+
+  var noticeEl = document.createElement("div");
+  noticeEl.className = "tg-notice";
+  noticeEl.setAttribute("role", "status");
+  noticeEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(noticeEl);
+
+  var noticeTimer = null;
+  function showNotice(msg) {
+    noticeEl.textContent = msg;
+    noticeEl.classList.add("show");
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { noticeEl.classList.remove("show"); }, 2400);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var target = ev.target;
+    var link = target && target.closest ? target.closest("[data-tg-prompt]") : null;
+    if (!link) return;
+    ev.preventDefault();
+    showNotice("این بخش فقط داخل چت اپ پیکل فعال است");
+  });
+})();
+</script>
+</body>
+</html>

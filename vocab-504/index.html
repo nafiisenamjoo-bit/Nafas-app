@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لغات ۵۰۴</title>
+<style>
+/*
+ * Three possible physical objects:
+ * 1. Wooden library card-catalog drawer with brass pulls (walnut brown + cream).
+ * 2. Classic cobalt/indigo Leitner flashcard deck with warm amber divider tabs (deep Prussian blue ground, stacked ivory index cards, mustard brass tabs).
+ * 3. Pocket canvas-bound dictionary open on a desk lamp table (forest green + warm glow).
+ *
+ * Chosen: Classic cobalt/indigo Leitner flashcard deck — fits "504 Absolutely Essential Words"
+ * as a tactile study box you actually hold and flip through every day.
+ * Ground: rich cobalt-indigo (#19355c) in light mode, deeper midnight-indigo (#0d1c33) in dark mode.
+ * Stacked ivory index cards (#fdfaf2 light / #182b47 dark) sit on top with real deck depth and
+ * mustard-amber divider tabs (#e0a82e).
+ */
+
+:root {
+  --bg: #19355c;
+  --bg-deep: #122847;
+  --card: #fdfaf2;
+  --card-back: #fff6e0;
+  --card-edge: #e4d8bd;
+  --ink: #16243b;
+  --ink-muted: #52627a;
+  --on-bg: #f6f2e8;
+  --on-bg-muted: rgba(246, 242, 232, 0.78);
+  --tab: #254878;
+  --tab-active: #e0a82e;
+  --tab-active-ink: #1a1f29;
+  --amber: #e0a82e;
+  --good: #1f7a57;
+  --good-bg: #e1f4ec;
+  --again: #b85d19;
+  --again-bg: #fcecd9;
+  --bad: #b92b27;
+  --bad-bg: #fde5e4;
+  --border: rgba(22, 36, 59, 0.12);
+  --panel: rgba(255, 255, 255, 0.10);
+  --panel-border: rgba(255, 255, 255, 0.16);
+  --shadow: 0 18px 34px -16px rgba(6, 15, 30, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1c33;
+    --bg-deep: #091324;
+    --card: #182a45;
+    --card-back: #1f3352;
+    --card-edge: #0f1d33;
+    --ink: #f4efe4;
+    --ink-muted: #b6c3d6;
+    --on-bg: #f4efe4;
+    --on-bg-muted: rgba(244, 239, 228, 0.74);
+    --tab: #172b4a;
+    --tab-active: #eab543;
+    --tab-active-ink: #111827;
+    --amber: #eab543;
+    --good: #4ad09a;
+    --good-bg: rgba(74, 208, 154, 0.16);
+    --again: #f2a359;
+    --again-bg: rgba(242, 163, 89, 0.16);
+    --bad: #ff7b76;
+    --bad-bg: rgba(255, 123, 118, 0.16);
+    --border: rgba(255, 255, 255, 0.12);
+    --panel: rgba(255, 255, 255, 0.07);
+    --panel-border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.75);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--on-bg);
+  font-family: Pretendard, system-ui, -apple-system, "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(224, 168, 46, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 12%, rgba(86, 134, 204, 0.22), transparent 46%);
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--on-bg);
+  line-height: 1.2;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--on-bg-muted);
+}
+
+.stats-pill {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 8px 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.stats-pill strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--amber);
+  line-height: 1.2;
+  font-family: "JetBrains Mono", ui-monospace, Pretendard, sans-serif;
+}
+
+.stats-pill span {
+  display: block;
+  font-size: 11px;
+  color: var(--on-bg-muted);
+  margin-top: 1px;
+}
+
+/* Leitner progress strip */
+.progress-box {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--on-bg-muted);
+  margin-bottom: 8px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.progress-row b {
+  color: var(--on-bg);
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  display: flex;
+}
+
+.seg-mastered {
+  background: #2ab37f;
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.seg-learning {
+  background: var(--amber);
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--on-bg-muted);
+  flex-wrap: wrap;
+}
+
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+/* Mode tabs (like box divider tabs) */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mode-btn {
+  min-height: 44px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--tab);
+  color: var(--on-bg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.mode-btn:active { transform: scale(0.97); }
+
+.mode-btn.active {
+  background: var(--tab-active);
+  color: var(--tab-active-ink);
+  border-color: transparent;
+}
+
+/* Lesson divider strip */
+.lesson-strip {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.lesson-strip::-webkit-scrollbar { display: none; }
+
+.lesson-chip {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 10px 10px 4px 4px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--on-bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lesson-chip.active {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--card);
+  font-weight: 800;
+}
+
+/* Flashcard deck */
+.deck-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.deck-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--on-bg-muted);
+  padding: 0 2px;
+}
+
+.card-stack {
+  position: relative;
+  padding-bottom: 14px;
+  perspective: 1200px;
+}
+
+.card-stack::before,
+.card-stack::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
+  height: 24px;
+  background: var(--card-edge);
+  border-radius: 20px;
+  opacity: 0.72;
+  z-index: 0;
+}
+
+.card-stack::after {
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  opacity: 0.44;
+}
+
+.flashcard {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 292px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: inherit;
+  font: inherit;
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  min-height: 292px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.front {
+  background: var(--card);
+  color: var(--ink);
+  /* Classic index card ruled lines near bottom */
+  background-image: linear-gradient(to bottom, transparent 0, transparent 74px, rgba(190, 68, 68, 0.14) 74px, rgba(190, 68, 68, 0.14) 75px, transparent 75px);
+}
+
+.back {
+  background: var(--card-back);
+  color: var(--ink);
+  transform: rotateY(180deg);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: rgba(25, 53, 92, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lesson-badge {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.status-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.status-new { color: var(--ink-muted); background: rgba(22, 36, 59, 0.07); }
+.status-learning { color: var(--again); background: var(--again-bg); }
+.status-mastered { color: var(--good); background: var(--good-bg); }
+
+@media (prefers-color-scheme: dark) {
+  .status-new { background: rgba(255, 255, 255, 0.08); }
+}
+
+.word-center {
+  text-align: center;
+  margin: auto 0;
+  padding: 12px 0;
+  direction: ltr;
+}
+
+.word-en {
+  font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.word-pos {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-family: "JetBrains Mono", ui-monospace, Pretendard, sans-serif;
+}
+
+.word-ipa {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--ink-muted);
+  font-family: "JetBrains Mono", ui-monospace, sans-serif;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.speak-btn {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(25, 53, 92, 0.07);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.speak-btn:active { transform: scale(0.96); }
+
+.speak-btn.playing {
+  background: rgba(25, 53, 92, 0.18);
+  border-color: var(--accent, #19355c);
+}
+
+@media (prefers-color-scheme: dark) {
+  .speak-btn { background: rgba(255, 255, 255, 0.09); }
+  .speak-btn.playing {
+    background: rgba(217, 165, 58, 0.25);
+    border-color: #d9a53a;
+  }
+}
+
+.flip-hint {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.meaning-block {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meaning-fa {
+  font-size: clamp(22px, 5.5vw, 27px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.example-box {
+  background: rgba(25, 53, 92, 0.06);
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  .example-box { background: rgba(255, 255, 255, 0.06); }
+}
+
+.example-en {
+  direction: ltr;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.example-fa {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* Action buttons */
+.deck-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.act-btn {
+  min-height: 52px;
+  border-radius: 14px;
+  border: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.act-btn:active { transform: scale(0.97); }
+
+.act-good {
+  background: #239669;
+  color: #ffffff;
+}
+
+.act-again {
+  background: #d9822b;
+  color: #ffffff;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nav-btn {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--on-bg);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-btn:active { transform: scale(0.97); }
+
+/* Quiz mode */
+.quiz-card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quiz-prompt {
+  text-align: center;
+  padding: 12px 0 4px;
+  direction: ltr;
+}
+
+.quiz-prompt .word-en { font-size: clamp(28px, 7.5vw, 38px); }
+
+.quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quiz-opt {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: right;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.quiz-opt.correct {
+  background: var(--good-bg);
+  border-color: var(--good);
+  color: var(--good);
+  font-weight: 800;
+}
+
+.quiz-opt.wrong {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.quiz-feedback {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  background: rgba(25, 53, 92, 0.06);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .quiz-feedback { background: rgba(255, 255, 255, 0.07); }
+}
+
+.quiz-next {
+  min-height: 46px;
+  border-radius: 13px;
+  border: none;
+  background: var(--bg);
+  color: #f6f2e8;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Word list mode */
+.search-input {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 13px;
+  border: 1px solid var(--panel-border);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  padding: 0 14px;
+  outline: none;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 600px) {
+  .word-list { grid-template-columns: 1fr 1fr; }
+}
+
+.list-item {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-align: right;
+  font: inherit;
+  min-height: 54px;
+}
+
+.list-item:active { transform: scale(0.99); }
+
+.li-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.li-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-new { background: #94a3b8; }
+.dot-learning { background: #d9822b; }
+.dot-mastered { background: #239669; }
+
+.li-en {
+  direction: ltr;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.li-fa {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.li-lesson {
+  font-size: 11px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  background: rgba(25, 53, 92, 0.08);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .li-lesson { background: rgba(255, 255, 255, 0.1); }
+}
+
+.empty-state {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 28px 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.empty-state h3 { margin: 0 0 8px; font-size: 18px; }
+.empty-state p { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.prompt-link {
+  display: block;
+  text-align: center;
+  min-height: 44px;
+  line-height: 44px;
+  border-radius: 13px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--on-bg);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 0 14px;
+}
+
+.hidden { display: none !important; }
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* --- همراه مینی‌اپ تلگرام: نوار بازگشت و پیام درون‌صفحه‌ای --- */
+.tg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 12px 0;
+  padding-top: calc(10px + var(--tg-top, 0px) + env(safe-area-inset-top));
+  pointer-events: none;
+}
+.tg-home-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #1f2a2a;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent;
+}
+.tg-home-btn:active { transform: scale(0.96); }
+@media (prefers-color-scheme: dark) {
+  .tg-home-btn {
+    background: rgba(28, 38, 46, 0.78);
+    color: #eef3f2;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+.tg-notice {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(18px);
+  max-width: min(90vw, 340px);
+  text-align: center;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(24, 36, 34, 0.94);
+  color: #ffffff;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, "Iranian Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.8;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  z-index: 90;
+}
+.tg-notice.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+<div class="tg-bar"><a class="tg-home-btn" href="../index.html" aria-label="بازگشت به منوی اپ‌ها">← منوی اپ‌ها</a></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>لغات ۵۰۴</h1>
+      <p>درس ۱ تا ۱۲ · ۱۴۴ لغت کاربردی</p>
+    </div>
+    <div class="stats-pill">
+      <strong id="masteredTotal">۰/۱۴۴</strong>
+      <span id="streakLabel">استریک: ۰ روز</span>
+    </div>
+  </header>
+
+  <section class="progress-box" aria-label="پیشرفت">
+    <div class="progress-row">
+      <span id="scopeLabel">پیشرفت کل: <b>۰٪</b></span>
+      <span id="scopeCounts">۰ مسلط · ۰ در حال مرور</span>
+    </div>
+    <div class="progress-track">
+      <div class="seg-mastered" id="barMastered" style="width:0%"></div>
+      <div class="seg-learning" id="barLearning" style="width:0%"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#2ab37f"></i>مسلط</span>
+      <span><i style="background:var(--amber)"></i>نیاز به مرور</span>
+      <span><i style="background:rgba(255,255,255,0.28)"></i>جدید</span>
+    </div>
+  </section>
+
+  <nav class="mode-tabs" role="tablist">
+    <button class="mode-btn active" id="tabFlash" type="button">فلش‌کارت</button>
+    <button class="mode-btn" id="tabQuiz" type="button">آزمون ۴ گزینه‌ای</button>
+    <button class="mode-btn" id="tabList" type="button">فهرست لغات</button>
+  </nav>
+
+  <div class="lesson-strip" id="lessonStrip"></div>
+
+  <!-- Flashcard mode -->
+  <main id="viewFlash" class="deck-stage">
+    <div class="deck-meta">
+      <span id="cardCounter">کارت ۱ از ۱۲</span>
+      <button id="shuffleBtn" type="button" class="nav-btn" style="flex:0 0 auto;min-height:36px;padding:0 12px;font-size:12.5px;">بُر زدن</button>
+    </div>
+
+    <div id="cardArea"></div>
+
+    <div class="deck-actions" id="deckActions">
+      <button class="act-btn act-good" id="btnGood" type="button">بلدم ✓</button>
+      <button class="act-btn act-again" id="btnAgain" type="button">مرور دوباره ↻</button>
+    </div>
+
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" id="btnPrev" type="button">← قبلی</button>
+      <button class="nav-btn" id="btnFlip" type="button">برگرداندن کارت</button>
+      <button class="nav-btn" id="btnNext" type="button">بعدی →</button>
+    </div>
+  </main>
+
+  <!-- Quiz mode -->
+  <section id="viewQuiz" class="hidden"></section>
+
+  <!-- Word list mode -->
+  <section id="viewList" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+    <input class="search-input" id="searchBox" type="search" placeholder="جست‌وجوی لغت انگلیسی یا معنی فارسی…">
+    <div class="word-list" id="wordList"></div>
+  </section>
+
+  <div class="footer-links">
+    <a class="prompt-link" href="#" data-tg-prompt="درس ۱۳ تا ۱۸ ۵۰۴">درخواست اضافه کردن درس‌های ۱۳ تا ۱۸</a>
+    <a class="prompt-link" href="#" data-tg-prompt="تغییر ساعت ۵۰۴">تغییر ساعت یادآوری روزانه ۵۰۴</a>
+  </div>
+</div>
+
+<script>
+const WORDS = [
+  // Lesson 1
+  { l: 1, w: "abandon", p: "v.", ipa: "/əˈbændən/", fa: "ترک کردن، رها کردن", ex: "When Roy abandoned his family, the police went looking for him.", exFa: "وقتی روی خانواده‌اش را رها کرد، پلیس به دنبالش گشت." },
+  { l: 1, w: "keen", p: "adj.", ipa: "/kiːn/", fa: "تیز، مشتاق، زیرک", ex: "My dog has a keen sense of smell.", exFa: "سگ من حس بویایی بسیار تیزی دارد." },
+  { l: 1, w: "jealous", p: "adj.", ipa: "/ˈdʒeləs/", fa: "حسود، غبطه‌خورنده", ex: "Although my neighbor just bought a new car, I am not jealous of him.", exFa: "اگرچه همسایه‌ام تازه ماشین نو خریده، به او حسادت نمی‌کنم." },
+  { l: 1, w: "tact", p: "n.", ipa: "/tækt/", fa: "درایت، نزاکت، سیاست‌مداری", ex: "By the use of tact, Janet was able to calm her jealous husband.", exFa: "جنت با به‌کارگیری درایت توانست همسر حسودش را آرام کند." },
+  { l: 1, w: "oath", p: "n.", ipa: "/oʊθ/", fa: "سوگند، قسم", ex: "In court, the witness took an oath to tell the truth.", exFa: "در دادگاه، شاهد سوگند یاد کرد که حقیقت را بگوید." },
+  { l: 1, w: "vacant", p: "adj.", ipa: "/ˈveɪkənt/", fa: "خالی، بدون سکنه", ex: "Someone is planning to build a house on that vacant lot.", exFa: "کسی قصد دارد در آن زمین خالی خانه‌ای بسازد." },
+  { l: 1, w: "hardship", p: "n.", ipa: "/ˈhɑːrdʃɪp/", fa: "سختی، مشقت، تنگدستی", ex: "The fighter had to face many hardships before winning the title.", exFa: "مبارز پیش از بردن عنوان قهرمانی سختی‌های زیادی را پشت سر گذاشت." },
+  { l: 1, w: "gallant", p: "adj.", ipa: "/ˈɡælənt/", fa: "شجاع، دلیر، باادب", ex: "The gallant knight entered the contest to win the princess.", exFa: "شوالیه شجاع برای به دست آوردن شاهزاده خانم وارد مسابقه شد." },
+  { l: 1, w: "data", p: "n.", ipa: "/ˈdeɪtə/", fa: "داده، اطلاعات، ارقام", ex: "The data about the bank robbery were given to the FBI.", exFa: "اطلاعات مربوط به سرقت بانک به اف‌بی‌آی تحویل داده شد." },
+  { l: 1, w: "unaccustomed", p: "adj.", ipa: "/ˌʌnəˈkʌstəmd/", fa: "ناآشنا، عادت‌نداشتن", ex: "Coming from Alaska, Claude was unaccustomed to Florida's heat.", exFa: "کلود که از آلاسکا آمده بود، به گرمای فلوریدا عادت نداشت." },
+  { l: 1, w: "bachelor", p: "n.", ipa: "/ˈbætʃələr/", fa: "مجرد، لیسانسیه", ex: "Before the wedding, all his bachelor friends gave him a party.", exFa: "قبل از عروسی، تمام دوستان مجردش برای او مهمانی گرفتند." },
+  { l: 1, w: "qualify", p: "v.", ipa: "/ˈkwɑːlɪfaɪ/", fa: "واجد شرایط شدن، صلاحیت داشتن", ex: "I am trying to qualify for the job which is now vacant.", exFa: "تلاش می‌کنم واجد شرایط شغلی شوم که اکنون خالی است." },
+
+  // Lesson 2
+  { l: 2, w: "corpse", p: "n.", ipa: "/kɔːrps/", fa: "جسد، جنازه", ex: "When given all the data on the corpse, Charlie could solve the murder.", exFa: "وقتی تمام اطلاعات مربوط به جسد را به چارلی دادند، توانست قتل را حل کند." },
+  { l: 2, w: "conceal", p: "v.", ipa: "/kənˈsiːl/", fa: "پنهان کردن، مخفی کردن", ex: "Tris could not conceal his love for Gloria.", exFa: "تریس نتوانست عشقش به گلوریا را پنهان کند." },
+  { l: 2, w: "dismal", p: "adj.", ipa: "/ˈdɪzməl/", fa: "دلگیر، تاریک، غم‌انگیز", ex: "When the weather is so dismal, I sometimes stay in bed all day.", exFa: "وقتی هوا این‌قدر دلگیر است، گاهی تمام روز در تخت می‌مانم." },
+  { l: 2, w: "frigid", p: "adj.", ipa: "/ˈfrɪdʒɪd/", fa: "بسیار سرد، منجمد، بی‌روح", ex: "It was a great hardship for the men to live through the frigid winter.", exFa: "سپری کردن آن زمستان بسیار سرد برای مردان سختی بزرگی بود." },
+  { l: 2, w: "inhabit", p: "v.", ipa: "/ɪnˈhæbɪt/", fa: "ساکن بودن در، زندگی کردن در", ex: "Eskimos inhabit the frigid part of Alaska.", exFa: "اسکیموها در بخش بسیار سرد آلاسکا ساکن هستند." },
+  { l: 2, w: "numb", p: "adj.", ipa: "/nʌm/", fa: "بی‌حس، کرخت", ex: "My fingers quickly became numb in the frigid room.", exFa: "انگشتانم در آن اتاق یخ‌زده خیلی زود بی‌حس شدند." },
+  { l: 2, w: "peril", p: "n.", ipa: "/ˈperəl/", fa: "خطر جدی، مخاطره", ex: "The hunter was abandoned by the natives when he described the peril.", exFa: "وقتی شکارچی خطر را توصیف کرد، بومیان او را رها کردند." },
+  { l: 2, w: "recline", p: "v.", ipa: "/rɪˈklaɪn/", fa: "تکیه دادن، دراز کشیدن", ex: "Richard likes to recline in front of the television set.", exFa: "ریچارد دوست دارد جلوی تلویزیون لم بدهد." },
+  { l: 2, w: "shriek", p: "v./n.", ipa: "/ʃriːk/", fa: "جیغ کشیدن، فریاد تیز", ex: "The maid shrieked when she discovered the corpse.", exFa: "خدمتکار وقتی جسد را پیدا کرد، جیغ کشید." },
+  { l: 2, w: "sinister", p: "adj.", ipa: "/ˈsɪnɪstər/", fa: "شوم، بدشگون، شرور", ex: "The sinister plot to cheat the widow was uncovered.", exFa: "نقشه شوم برای کلاهبرداری از بیوه برملا شد." },
+  { l: 2, w: "tempt", p: "v.", ipa: "/tempt/", fa: "وسوسه کردن، ترغیب کردن", ex: "A banana split can tempt me to break my diet.", exFa: "یک دسر موز و بستنی می‌تواند مرا وسوسه کند رژیمم را بشکنم." },
+  { l: 2, w: "wager", p: "n./v.", ipa: "/ˈweɪdʒər/", fa: "شرط، شرط بستن", ex: "I lost a small wager on the Super Bowl.", exFa: "روی مسابقه سوپربول یک شرط کوچک باختم." },
+
+  // Lesson 3
+  { l: 3, w: "typical", p: "adj.", ipa: "/ˈtɪpɪkəl/", fa: "معمولی، نمونه بارز", ex: "The sinister character in the movie wore a typical dark cape.", exFa: "شخصیت شرور فیلم یک شنل تیره معمولی پوشیده بود." },
+  { l: 3, w: "minimum", p: "n./adj.", ipa: "/ˈmɪnɪməm/", fa: "حداقل، کمترین مقدار", ex: "Studies show that adults need a minimum of six hours sleep.", exFa: "پژوهش‌ها نشان می‌دهد بزرگسالان حداقل به شش ساعت خواب نیاز دارند." },
+  { l: 3, w: "scarce", p: "adj.", ipa: "/skers/", fa: "کمیاب، نایاب", ex: "Chairs that are older than one hundred years are scarce.", exFa: "صندلی‌هایی که بیش از صد سال عمر دارند، کمیاب هستند." },
+  { l: 3, w: "annual", p: "adj.", ipa: "/ˈænjuəl/", fa: "سالانه، هر ساله", ex: "The annual convention of musicians takes place in Hollywood.", exFa: "همایش سالانه موسیقی‌دانان در هالیوود برگزار می‌شود." },
+  { l: 3, w: "persuade", p: "v.", ipa: "/pərˈsweɪd/", fa: "متقاعد کردن، راضی کردن", ex: "Can you persuade him to give up his bachelor days and get married?", exFa: "می‌توانی او را قانع کنی دوران مجردی را کنار بگذارد و ازدواج کند؟" },
+  { l: 3, w: "essential", p: "adj.", ipa: "/ɪˈsenʃəl/", fa: "ضروری، حیاتی، اساسی", ex: "The essential items in the cake are flour, sugar, and shortening.", exFa: "مواد ضروری در کیک آرد، شکر و روغن است." },
+  { l: 3, w: "blend", p: "v./n.", ipa: "/blend/", fa: "مخلوط کردن، ترکیب، آمیختن", ex: "The colors of the rainbow blend into one another.", exFa: "رنگ‌های رنگین‌کمان در هم می‌آمیزند." },
+  { l: 3, w: "visible", p: "adj.", ipa: "/ˈvɪzəbəl/", fa: "قابل مشاهده، آشکار، نمایان", ex: "The ship was barely visible through the dense fog.", exFa: "کشتی از میان مه غلیظ به‌زحمت دیده می‌شد." },
+  { l: 3, w: "expensive", p: "adj.", ipa: "/ɪkˈspensɪv/", fa: "گران‌قیمت، پرهزینه", ex: "Because diamonds are scarce, they are expensive.", exFa: "چون الماس کمیاب است، گران‌قیمت است." },
+  { l: 3, w: "beau", p: "n.", ipa: "/boʊ/", fa: "معشوق، خواستگار، شیک‌پوش", ex: "When her beau talked to other girls, Diane became jealous.", exFa: "وقتی نامزدش با دختران دیگر حرف زد، دایان حسادت کرد." },
+  { l: 3, w: "devise", p: "v.", ipa: "/dɪˈvaɪz/", fa: "طراحی کردن، ابداع کردن", ex: "The burglars devised a scheme for entering the bank at night.", exFa: "دزدها نقشه‌ای برای ورود شبانه به بانک طراحی کردند." },
+  { l: 3, w: "wholesale", p: "adj./n.", ipa: "/ˈhoʊlseɪl/", fa: "عمده‌فروشی، به صورت عمده", ex: "The wholesale price of milk is six cents a quart lower than retail.", exFa: "قیمت عمده شیر از قیمت خرده‌فروشی ارزان‌تر است." },
+
+  // Lesson 4
+  { l: 4, w: "vapor", p: "n.", ipa: "/ˈveɪpər/", fa: "بخار، مه رقیق", ex: "Scientists have devised methods for trapping vapor in bottles.", exFa: "دانشمندان روش‌هایی برای به دام انداختن بخار در بطری ابداع کرده‌اند." },
+  { l: 4, w: "eliminate", p: "v.", ipa: "/ɪˈlɪmɪneɪt/", fa: "حذف کردن، از بین بردن", ex: "When the railroad tracks are raised, the danger of crossing will be eliminated.", exFa: "وقتی ریل قطار بالاتر برود، خطر عبور از آن حذف خواهد شد." },
+  { l: 4, w: "villain", p: "n.", ipa: "/ˈvɪlən/", fa: "آدم شرور، شخصیت منفی", ex: "A typical villain appears in the opening scene of every melodrama.", exFa: "در صحنه آغازین هر درام، یک شخصیت شرور آشنا دیده می‌شود." },
+  { l: 4, w: "dense", p: "adj.", ipa: "/dens/", fa: "غلیظ، متراکم، انبوه", ex: "His keen knife cut through the dense jungle.", exFa: "چاقوی تیز او راهی در جنگل انبوه باز کرد." },
+  { l: 4, w: "utilize", p: "v.", ipa: "/ˈjuːtəlaɪz/", fa: "بهره‌برداری کردن، استفاده کردن", ex: "Does your mother utilize leftovers in her cooking?", exFa: "آیا مادرت از باقی‌مانده غذا در آشپزی استفاده می‌کند؟" },
+  { l: 4, w: "humid", p: "adj.", ipa: "/ˈhjuːmɪd/", fa: "مرطوب، شرجی", ex: "It was so humid in our classroom that we wished the school would buy an air conditioner.", exFa: "در کلاسمان هوا آن‌قدر شرجی بود که آرزو می‌کردیم مدرسه کولر بخرد." },
+  { l: 4, w: "theory", p: "n.", ipa: "/ˈθɪri/", fa: "نظریه، تئوری", ex: "My uncle has a theory about the effect of weather on baseball bats.", exFa: "عمویم نظریه‌ای درباره اثر آب‌وهوا بر چوب بیسبال دارد." },
+  { l: 4, w: "descend", p: "v.", ipa: "/dɪˈsend/", fa: "پایین آمدن، فرود آمدن", ex: "If we let the air out of a balloon, it will have to descend.", exFa: "اگر باد بادکنک را خالی کنیم، ناگزیر پایین می‌آید." },
+  { l: 4, w: "circulate", p: "v.", ipa: "/ˈsɜːrkjəleɪt/", fa: "گردش کردن، پخش کردن", ex: "A fan may circulate the air in summer, but it doesn't cool it.", exFa: "پنکه هوا را در تابستان می‌چرخاند، ولی آن را خنک نمی‌کند." },
+  { l: 4, w: "enormous", p: "adj.", ipa: "/ɪˈnɔːrməs/", fa: "عظیم، بسیار بزرگ، هنگفت", ex: "The gallant knight drew his sword and killed the enormous dragon.", exFa: "شوالیه شجاع شمشیرش را کشید و اژدهای عظیم را کشت." },
+  { l: 4, w: "predict", p: "v.", ipa: "/prɪˈdɪkt/", fa: "پیش‌بینی کردن", ex: "Weathermen can predict the weather correctly most of the time.", exFa: "هواشناسان اغلب اوقات آب‌وهوا را درست پیش‌بینی می‌کنند." },
+  { l: 4, w: "vanish", p: "v.", ipa: "/ˈvænɪʃ/", fa: "ناپدید شدن، محو شدن", ex: "Even in California, the sun will sometimes vanish behind a cloud.", exFa: "حتی در کالیفرنیا هم گاهی خورشید پشت ابری ناپدید می‌شود." },
+
+  // Lesson 5
+  { l: 5, w: "tradition", p: "n.", ipa: "/trəˈdɪʃən/", fa: "سنت، رسم قدیمی", ex: "The father tried to persuade his son that the tradition of marriage was important.", exFa: "پدر تلاش کرد پسرش را قانع کند که سنت ازدواج مهم است." },
+  { l: 5, w: "rural", p: "adj.", ipa: "/ˈrʊrəl/", fa: "روستایی", ex: "Tomatoes are less expensive at the rural farm stands.", exFa: "گوجه‌فرنگی در غرفه‌های مزرعه روستایی ارزان‌تر است." },
+  { l: 5, w: "burden", p: "n./v.", ipa: "/ˈbɜːrdən/", fa: "بار سنگین، مسئولیت سنگین", ex: "The burden of the country's safety is in the hands of the president.", exFa: "بار سنگین امنیت کشور بر دوش رئیس‌جمهور است." },
+  { l: 5, w: "campus", p: "n.", ipa: "/ˈkæmpəs/", fa: "محوطه دانشگاه، پردیس", ex: "The campus was designed to utilize all of the college's buildings.", exFa: "پردیس دانشگاه طوری طراحی شده بود که از همه ساختمان‌ها استفاده شود." },
+  { l: 5, w: "majority", p: "n.", ipa: "/məˈdʒɔːrəti/", fa: "اکثریت، بخش بزرگ‌تر", ex: "A majority of votes was needed for the bill to pass.", exFa: "برای تصویب لایحه به اکثریت آرا نیاز بود." },
+  { l: 5, w: "assemble", p: "v.", ipa: "/əˈsembəl/", fa: "گرد هم آمدن، مونتاژ کردن", ex: "The rioters assembled outside the White House.", exFa: "معترضان بیرون کاخ سفید گرد هم آمدند." },
+  { l: 5, w: "explore", p: "v.", ipa: "/ɪkˈsplɔːr/", fa: "کاوش کردن، بررسی کردن", ex: "Lawyer Williams explored the essential reasons for the crime.", exFa: "وکیل ویلیامز دلایل اصلی جرم را بررسی کرد." },
+  { l: 5, w: "topic", p: "n.", ipa: "/ˈtɑːpɪk/", fa: "موضوع، مبحث", ex: "Predicting the weather is our favorite topic of conversation.", exFa: "پیش‌بینی آب‌وهوا موضوع مورد علاقه ما برای گفت‌وگوست." },
+  { l: 5, w: "debate", p: "n./v.", ipa: "/dɪˈbeɪt/", fa: "مناظره، بحث کردن", ex: "The debate between the two candidates was heated.", exFa: "مناظره بین دو نامزد بسیار داغ بود." },
+  { l: 5, w: "evade", p: "v.", ipa: "/ɪˈveɪd/", fa: "طفره رفتن، فرار کردن از", ex: "Juan tried to evade the topic by changing the subject.", exFa: "خوان سعی کرد با عوض کردن بحث از موضوع طفره برود." },
+  { l: 5, w: "probe", p: "v./n.", ipa: "/proʊb/", fa: "تحقیق دقیق، کاوش کردن", ex: "The lawyer probed the man's mind to see if he was innocent.", exFa: "وکیل ذهن آن مرد را به‌دقت کاوید تا ببیند بی‌گناه است یا نه." },
+  { l: 5, w: "reform", p: "v./n.", ipa: "/rɪˈfɔːrm/", fa: "اصلاح کردن، اصلاحات", ex: "After the prison riot, the council decided to reform the correctional system.", exFa: "پس از شورش زندان، شورا تصمیم گرفت نظام اصلاح و تربیت را اصلاح کند." },
+
+  // Lesson 6
+  { l: 6, w: "approach", p: "v./n.", ipa: "/əˈproʊtʃ/", fa: "نزدیک شدن، رویکرد", ex: "The lawyers were asked to approach the bench.", exFa: "از وکلا خواسته شد به میز قاضی نزدیک شوند." },
+  { l: 6, w: "detect", p: "v.", ipa: "/dɪˈtekt/", fa: "کشف کردن، تشخیص دادن", ex: "Sam Spade detected that the important papers had vanished.", exFa: "سم اسپید متوجه شد که مدارک مهم ناپدید شده‌اند." },
+  { l: 6, w: "defect", p: "n.", ipa: "/ˈdiːfekt/", fa: "نقص، ایراد، عیب", ex: "My Chevrolet was sent back to the factory because of a steering defect.", exFa: "شورولت من به‌خاطر نقص در فرمان به کارخانه برگردانده شد." },
+  { l: 6, w: "employee", p: "n.", ipa: "/ɪmˈplɔɪiː/", fa: "کارمند، شاغل", ex: "The boss praised the hard-working employee.", exFa: "رئیس از کارمند سخت‌کوش تعریف کرد." },
+  { l: 6, w: "neglect", p: "v./n.", ipa: "/nɪˈɡlekt/", fa: "غفلت کردن، نادیده گرفتن", ex: "The senator neglected to make his annual report to Congress.", exFa: "سناتور از ارائه گزارش سالانه‌اش به کنگره غفلت کرد." },
+  { l: 6, w: "deceive", p: "v.", ipa: "/dɪˈsiːv/", fa: "فریب دادن، گول زدن", ex: "Atlas deceived Hercules into holding the world.", exFa: "اطلس هرکول را فریب داد تا زمین را نگه دارد." },
+  { l: 6, w: "undoubtedly", p: "adv.", ipa: "/ʌnˈdaʊtɪdli/", fa: "بی‌تردید، قطعاً", ex: "Ray's team undoubtedly had the best debators in our county.", exFa: "تیم ری بی‌تردید بهترین مناظره‌کننده‌ها را در منطقه ما داشت." },
+  { l: 6, w: "popular", p: "adj.", ipa: "/ˈpɑːpjələr/", fa: "محبوب، پرطرفدار", ex: "The Beatles wrote many popular songs.", exFa: "گروه بیتلز آهنگ‌های محبوب زیادی نوشت." },
+  { l: 6, w: "thorough", p: "adj.", ipa: "/ˈθɜːroʊ/", fa: "دقیق، کامل، همه‌جانبه", ex: "The police made a thorough search of the house after the crime.", exFa: "پلیس پس از وقوع جرم خانه را به‌طور کامل و دقیق بازرسی کرد." },
+  { l: 6, w: "client", p: "n.", ipa: "/ˈklaɪənt/", fa: "مشتری، موکل", ex: "The lawyer phoned her client to give him the good news.", exFa: "وکیل به موکلش زنگ زد تا خبر خوب را بدهد." },
+  { l: 6, w: "comprehensive", p: "adj.", ipa: "/ˌkɑːmprɪˈhensɪv/", fa: "جامع، فراگیر، کامل", ex: "After a comprehensive exam, my doctor said I was in good condition.", exFa: "پس از معاینه‌ای جامع، پزشکم گفت وضعیتم خوب است." },
+  { l: 6, w: "defraud", p: "v.", ipa: "/dɪˈfrɔːd/", fa: "کلاهبرداری کردن، سر کسی کلاه گذاشتن", ex: "By defrauding his friend, the villain stole the entire fortune.", exFa: "آن آدم شرور با کلاهبرداری از دوستش کل ثروت را دزدید." },
+
+  // Lesson 7
+  { l: 7, w: "postpone", p: "v.", ipa: "/poʊstˈpoʊn/", fa: "به تعویق انداختن، عقب انداختن", ex: "The supermarket owner planned to postpone the grand opening until Saturday.", exFa: "صاحب سوپرمارکت تصمیم گرفت افتتاحیه بزرگ را تا شنبه به تعویق بیندازد." },
+  { l: 7, w: "consent", p: "v./n.", ipa: "/kənˈsent/", fa: "موافقت کردن، رضایت دادن", ex: "My teacher consented to let our class leave early.", exFa: "معلمم موافقت کرد کلاس ما زودتر تعطیل شود." },
+  { l: 7, w: "massive", p: "adj.", ipa: "/ˈmæsɪv/", fa: "عظیم، سنگین، حجیم", ex: "The boss asked some employees to lift the massive box.", exFa: "رئیس از چند کارمند خواست آن جعبه بسیار بزرگ و سنگین را بلند کنند." },
+  { l: 7, w: "capsule", p: "n.", ipa: "/ˈkæpsəl/", fa: "کپسول، محفظه کوچک", ex: "The small capsule contained notes the spy had written after the meeting.", exFa: "آن کپسول کوچک شامل یادداشت‌هایی بود که جاسوس بعد از جلسه نوشته بود." },
+  { l: 7, w: "preserve", p: "v.", ipa: "/prɪˈzɜːrv/", fa: "حفظ کردن، نگهداری کردن", ex: "Farmers feel that their rural homes should be preserved.", exFa: "کشاورزان معتقدند خانه‌های روستایی‌شان باید حفظ شوند." },
+  { l: 7, w: "denounce", p: "v.", ipa: "/dɪˈnaʊns/", fa: "محکوم کردن، علناً نکوهش کردن", ex: "The father denounced his son for lying to the district attorney.", exFa: "پدر پسرش را به‌خاطر دروغ گفتن به دادستان محکوم کرد." },
+  { l: 7, w: "unique", p: "adj.", ipa: "/juːˈniːk/", fa: "منحصربه‌فرد، بی‌همتا", ex: "Going to Africa was a unique experience for us.", exFa: "سفر به آفریقا برای ما تجربه‌ای منحصربه‌فرد بود." },
+  { l: 7, w: "torrent", p: "n.", ipa: "/ˈtɔːrənt/", fa: "سیلاب، جریان تند و خروشان", ex: "A massive rain was coming down in torrents.", exFa: "باران شدیدی به‌صورت سیل‌آسا می‌بارید." },
+  { l: 7, w: "resent", p: "v.", ipa: "/rɪˈzent/", fa: "رنجیدن از، دلخور و عصبانی شدن", ex: "Bertha resented the way her boyfriend treated her.", exFa: "برتا از رفتاری که نامزدش با او داشت رنجیده بود." },
+  { l: 7, w: "molest", p: "v.", ipa: "/məˈlest/", fa: "آزار رساندن، مزاحم شدن", ex: "Lifeguards warned the man not to molest any of the swimmers.", exFa: "نجات‌غریق‌ها به آن مرد هشدار دادند مزاحم هیچ‌یک از شناگران نشود." },
+  { l: 7, w: "gloomy", p: "adj.", ipa: "/ˈɡluːmi/", fa: "غمگین، تاریک، گرفته", ex: "My cousin was gloomy because his best friend had moved away.", exFa: "پسرعمویم غمگین بود چون بهترین دوستش اسباب‌کشی کرده و رفته بود." },
+  { l: 7, w: "unforeseen", p: "adj.", ipa: "/ˌʌnfɔːrˈsiːn/", fa: "پیش‌بینی‌نشده، غیرمنتظره", ex: "We had some unforeseen problems with the new engine.", exFa: "با موتور جدید دچار چند مشکل پیش‌بینی‌نشده شدیم." },
+
+  // Lesson 8
+  { l: 8, w: "exaggerate", p: "v.", ipa: "/ɪɡˈzædʒəreɪt/", fa: "اغراق کردن، بزرگ‌نمایی کردن", ex: "The bookkeeper exaggerated her importance to the company.", exFa: "حسابدار در مورد اهمیت خودش در شرکت اغراق کرد." },
+  { l: 8, w: "amateur", p: "n./adj.", ipa: "/ˈæmətər/", fa: "آماتور، غیرحرفه‌ای، علاقه‌مند", ex: "The amateur runner wanted to be in the Olympics.", exFa: "دونده آماتور دوست داشت در المپیک شرکت کند." },
+  { l: 8, w: "mediocre", p: "adj.", ipa: "/ˌmiːdiˈoʊkər/", fa: "متوسط، معمولی، نه خوب نه بد", ex: "The movie was not a great one; it was only mediocre.", exFa: "فیلم فوق‌العاده نبود؛ فقط معمولی و متوسط بود." },
+  { l: 8, w: "variety", p: "n.", ipa: "/vəˈraɪəti/", fa: "تنوع، گوناگونی", ex: "That restaurant serves a wide variety of foods.", exFa: "آن رستوران تنوع گسترده‌ای از غذاها را سرو می‌کند." },
+  { l: 8, w: "valid", p: "adj.", ipa: "/ˈvælɪd/", fa: "معتبر، موثق، درست", ex: "Rita had valid reasons for changing her plans.", exFa: "ریتا دلایل معتبری برای تغییر برنامه‌هایش داشت." },
+  { l: 8, w: "survive", p: "v.", ipa: "/sərˈvaɪv/", fa: "زنده ماندن، جان سالم به در بردن", ex: "The space capsule was built to survive a long journey in space.", exFa: "کپسول فضایی طوری ساخته شده بود که در سفری طولانی در فضا دوام بیاورد." },
+  { l: 8, w: "weird", p: "adj.", ipa: "/wɪrd/", fa: "عجیب، غریب، مرموز", ex: "Becky had a weird feeling after entering the old house.", exFa: "بکی بعد از ورود به آن خانه قدیمی حس عجیبی پیدا کرد." },
+  { l: 8, w: "prominent", p: "adj.", ipa: "/ˈprɑːmɪnənt/", fa: "برجسته، سرشناس، مهم", ex: "My client is a prominent businessperson.", exFa: "موکل من یک تاجر برجسته و سرشناس است." },
+  { l: 8, w: "security", p: "n.", ipa: "/sɪˈkjʊrəti/", fa: "امنیت، آرامش خاطر", ex: "Our janitor likes the security of having all doors locked at night.", exFa: "سرایدار ما از حس امنیت قفل بودن همه درها در شب خوشش می‌آید." },
+  { l: 8, w: "bulky", p: "adj.", ipa: "/ˈbʌlki/", fa: "حجیم، جاگیر، بزرگ", ex: "The massive desk was quite bulky and impossible to carry.", exFa: "میز عظیم خیلی جاگیر بود و جابه‌جا کردنش ممکن نبود." },
+  { l: 8, w: "reluctant", p: "adj.", ipa: "/rɪˈlʌktənt/", fa: "بی‌میل، اکراه‌دار", ex: "It was easy to see that Herman was reluctant to find a job.", exFa: "به‌راحتی می‌شد دید هرمان برای پیدا کردن کار بی‌میل است." },
+  { l: 8, w: "obvious", p: "adj.", ipa: "/ˈɑːbviəs/", fa: "واضح، آشکار، بدیهی", ex: "The detective missed the clue because it was too obvious.", exFa: "کارآگاه سرنخ را ندید چون بیش از حد واضح بود." },
+
+  // Lesson 9
+  { l: 9, w: "vicinity", p: "n.", ipa: "/vəˈsɪnəti/", fa: "حوالی، اطراف، همسایگی", ex: "The torrent of rain fell only in our vicinity.", exFa: "باران سیل‌آسا فقط در حوالی ما بارید." },
+  { l: 9, w: "century", p: "n.", ipa: "/ˈsentʃəri/", fa: "قرن، سده (صد سال)", ex: "Many prominent scientists were born in this century.", exFa: "دانشمندان برجسته زیادی در این قرن متولد شده‌اند." },
+  { l: 9, w: "rage", p: "n.", ipa: "/reɪdʒ/", fa: "خشم شدید، تب و تاب", ex: "In a fit of rage, she broke the valuable glass.", exFa: "در اوج خشم، لیوان ارزشمند را شکست." },
+  { l: 9, w: "document", p: "n.", ipa: "/ˈdɑːkjəmənt/", fa: "سند، مدرک، نوشته رسمی", ex: "Newly discovered documents showed that the prisoner was innocent.", exFa: "اسناد تازه‌کشف‌شده نشان دادند زندانی بی‌گناه بوده است." },
+  { l: 9, w: "conclude", p: "v.", ipa: "/kənˈkluːd/", fa: "به پایان رساندن، نتیجه‌گیری کردن", ex: "Most people are happy when they conclude their work for the day.", exFa: "بیشتر آدم‌ها وقتی کار روزانه‌شان را تمام می‌کنند خوشحال‌اند." },
+  { l: 9, w: "undeniable", p: "adj.", ipa: "/ˌʌndɪˈnaɪəbəl/", fa: "انکارناپذیر، مسلم، بی‌چون‌وچرا", ex: "It is undeniable that practice improves every skill.", exFa: "انکارناپذیر است که تمرین هر مهارتی را بهتر می‌کند." },
+  { l: 9, w: "resist", p: "v.", ipa: "/rɪˈzɪst/", fa: "مقاومت کردن، ایستادگی کردن", ex: "She could not resist eating the chocolate sundae.", exFa: "او نتوانست در برابر خوردن بستنی شکلاتی مقاومت کند." },
+  { l: 9, w: "lack", p: "v./n.", ipa: "/læk/", fa: "نداشتن، کمبود، فقدان", ex: "Your daily diet should not lack fruits and vegetables.", exFa: "رژیم غذایی روزانه‌ات نباید از میوه و سبزی خالی باشد." },
+  { l: 9, w: "ignore", p: "v.", ipa: "/ɪɡˈnɔːr/", fa: "نادیده گرفتن، بی‌توجهی کردن", ex: "The student could not answer because he ignored the obvious facts.", exFa: "دانش‌آموز نتوانست جواب بدهد چون واقعیت‌های واضح را نادیده گرفت." },
+  { l: 9, w: "challenge", p: "n./v.", ipa: "/ˈtʃælɪndʒ/", fa: "چالش، به مبارزه طلبیدن", ex: "Trying to learn a new language was quite a challenge.", exFa: "تلاش برای یادگیری یک زبان جدید چالش بزرگی بود." },
+  { l: 9, w: "miniature", p: "adj./n.", ipa: "/ˈmɪnətʃər/", fa: "کوچک‌شده، مینیاتوری، ریز", ex: "The young boy wanted a miniature sports car for his birthday.", exFa: "پسرک برای تولدش یک ماشین اسپرت مینیاتوری می‌خواست." },
+  { l: 9, w: "source", p: "n.", ipa: "/sɔːrs/", fa: "منبع، سرچشمه، مأخذ", ex: "The student needed more than a basic textbook as a source for his report.", exFa: "دانشجو برای گزارشش به چیزی بیشتر از یک کتاب درسی ساده به‌عنوان منبع نیاز داشت." },
+
+  // Lesson 10
+  { l: 10, w: "excel", p: "v.", ipa: "/ɪkˈsel/", fa: "برتری یافتن، درخشیدن در", ex: "Hannah knew that she excelled in swimming.", exFa: "هانا می‌دانست که در شنا عالی و برتر است." },
+  { l: 10, w: "feminine", p: "adj.", ipa: "/ˈfemənɪn/", fa: "زنانه، ظریف، دخترانه", ex: "When my sister wants to look feminine, she wears a dress.", exFa: "وقتی خواهرم می‌خواهد ظاهری زنانه داشته باشد، پیراهن می‌پوشد." },
+  { l: 10, w: "mount", p: "v.", ipa: "/maʊnt/", fa: "بالا رفتن از، سوار شدن", ex: "The watchman mounted the tower to watch the vicinity.", exFa: "نگهبان از برج بالا رفت تا اطراف را زیر نظر بگیرد." },
+  { l: 10, w: "compete", p: "v.", ipa: "/kəmˈpiːt/", fa: "رقابت کردن، مسابقه دادن", ex: "The runner was reluctant to compete in front of his parents.", exFa: "دونده برای رقابت کردن جلوی والدینش بی‌میل بود." },
+  { l: 10, w: "dread", p: "v./n.", ipa: "/dred/", fa: "هراس داشتن از، ترس شدید", ex: "I dread going into that dark deserted house.", exFa: "از رفتن به داخل آن خانه تاریک و متروک وحشت دارم." },
+  { l: 10, w: "masculine", p: "adj.", ipa: "/ˈmæskjəlɪn/", fa: "مردانه", ex: "The boy looked more masculine as he got older.", exFa: "آن پسر هر چه بزرگ‌تر می‌شد ظاهر مردانه‌تری پیدا می‌کرد." },
+  { l: 10, w: "menace", p: "n./v.", ipa: "/ˈmenəs/", fa: "تهدید، خطر، عامل مزاحمت", ex: "The torrents of rain were a menace to the crops.", exFa: "سیلاب‌های باران تهدیدی جدی برای محصولات کشاورزی بودند." },
+  { l: 10, w: "tendency", p: "n.", ipa: "/ˈtendənsi/", fa: "تمایل، گرایش، عادت", ex: "My teacher has a tendency to forget the students' names.", exFa: "معلمم عادت دارد اسم دانش‌آموزان را فراموش کند." },
+  { l: 10, w: "underestimate", p: "v.", ipa: "/ˌʌndərˈestɪmeɪt/", fa: "دست‌کم گرفتن، کمتر برآورد کردن", ex: "Never underestimate your employee's ability to work hard.", exFa: "هرگز توانایی کارمندت برای سخت‌کوشی را دست‌کم نگیر." },
+  { l: 10, w: "victorious", p: "adj.", ipa: "/vɪkˈtɔːriəs/", fa: "پیروز، فاتح، موفق", ex: "Our volleyball team was victorious over a taller team.", exFa: "تیم والیبال ما برابر تیمی قدبلندتر پیروز شد." },
+  { l: 10, w: "numerous", p: "adj.", ipa: "/ˈnuːmərəs/", fa: "متعدد، بسیار زیاد، فراوان", ex: "Critics review numerous movies every week.", exFa: "منتقدان هر هفته فیلم‌های متعددی را نقد و بررسی می‌کنند." },
+  { l: 10, w: "flexible", p: "adj.", ipa: "/ˈfleksəbəl/", fa: "انعطاف‌پذیر، نرم، منعطف", ex: "Remaining flexible, Nick listened to arguments from both sides.", exFa: "نیک با حفظ انعطاف‌پذیری به استدلال‌های هر دو طرف گوش داد." },
+
+  // Lesson 11
+  { l: 11, w: "evidence", p: "n.", ipa: "/ˈevɪdəns/", fa: "مدرک، گواه، شواهد", ex: "Each juror felt he needed more evidence before voting.", exFa: "هر یک از اعضای هیئت منصفه احساس کرد پیش از رأی دادن به مدرک بیشتری نیاز دارد." },
+  { l: 11, w: "solitary", p: "adj.", ipa: "/ˈsɑːləteri/", fa: "تنها، منزوی، تک", ex: "His solitary manner kept him from making new friendships.", exFa: "رفتار منزوی او باعث می‌شد دوستی‌های جدیدی شکل ندهد." },
+  { l: 11, w: "vision", p: "n.", ipa: "/ˈvɪʒən/", fa: "بینایی، دید، چشم‌انداز", ex: "The glasses that Irma bought corrected her nearsighted vision.", exFa: "عینکی که ایرما خرید نزدیک‌بینی‌اش را اصلاح کرد." },
+  { l: 11, w: "frequent", p: "adj.", ipa: "/ˈfriːkwənt/", fa: "مکرر، پی‌درپی، همیشگی", ex: "We made frequent visits to the hospital to see our grandfather.", exFa: "برای دیدن پدربزرگمان مرتب به بیمارستان سر می‌زدیم." },
+  { l: 11, w: "glimpse", p: "n./v.", ipa: "/ɡlɪmps/", fa: "نگاه گذرا، نیم‌نگاه", ex: "This morning we caught our first glimpse of the shoreline.", exFa: "امروز صبح اولین نگاه گذرا را به خط ساحلی انداختیم." },
+  { l: 11, w: "recent", p: "adj.", ipa: "/ˈriːsənt/", fa: "اخیر، تازه، نزدیک به الان", ex: "Bessie liked the old movies better than the more recent ones.", exFa: "بسی فیلم‌های قدیمی را بیشتر از فیلم‌های جدیدتر دوست داشت." },
+  { l: 11, w: "decade", p: "n.", ipa: "/ˈdekeɪd/", fa: "دهه (دوره ده‌ساله)", ex: "Many people moved out of this city in the last decade.", exFa: "آدم‌های زیادی در دهه گذشته از این شهر رفتند." },
+  { l: 11, w: "hesitate", p: "v.", ipa: "/ˈhezɪteɪt/", fa: "تردید کردن، درنگ کردن", ex: "Nora hesitated to accept the new challenge.", exFa: "نورا برای پذیرش چالش جدید تردید کرد." },
+  { l: 11, w: "absurd", p: "adj.", ipa: "/əbˈsɜːrd/", fa: "پوچ، بی‌معنا، مضحک", ex: "Underestimating the importance of reading is absurd.", exFa: "دست‌کم گرفتن اهمیت مطالعه بی‌معناست." },
+  { l: 11, w: "conflict", p: "n./v.", ipa: "/ˈkɑːnflɪkt/", fa: "درگیری، تضاد، اختلاف", ex: "The team was invited to settle the conflict calmly.", exFa: "تیم دعوت شد تا اختلاف را با آرامش حل کند." },
+  { l: 11, w: "minority", p: "n.", ipa: "/məˈnɔːrəti/", fa: "اقلیت، بخش کوچک‌تر", ex: "Only a small minority of the neighborhood didn't want a new park.", exFa: "فقط اقلیت کوچکی از محله پارک جدید نمی‌خواستند." },
+  { l: 11, w: "fiction", p: "n.", ipa: "/ˈfɪkʃən/", fa: "داستان تخیلی، افسانه، غیرواقعی", ex: "Marge enjoys reading works of fiction rather than true stories.", exFa: "مارج بیشتر از داستان‌های واقعی، خواندن داستان‌های تخیلی را دوست دارد." },
+
+  // Lesson 12
+  { l: 12, w: "ignite", p: "v.", ipa: "/ɪɡˈnaɪt/", fa: "آتش گرفتن، روشن کردن", ex: "One match can ignite an entire forest.", exFa: "یک کبریت می‌تواند کل یک جنگل را به آتش بکشد." },
+  { l: 12, w: "abolish", p: "v.", ipa: "/əˈbɑːlɪʃ/", fa: "لغو کردن، برانداختن", ex: "My school has abolished final exams altogether.", exFa: "مدرسه من امتحانات پایانی را به‌کل لغو کرده است." },
+  { l: 12, w: "urban", p: "adj.", ipa: "/ˈɜːrbən/", fa: "شهری", ex: "I plan to exchange my urban location for a rural one.", exFa: "قصد دارم محل زندگی شهری‌ام را با یک جای روستایی عوض کنم." },
+  { l: 12, w: "population", p: "n.", ipa: "/ˌpɑːpjəˈleɪʃən/", fa: "جمعیت، مردمان یک منطقه", ex: "The population of the world has increased in every decade.", exFa: "جمعیت جهان در هر دهه افزایش یافته است." },
+  { l: 12, w: "frank", p: "adj.", ipa: "/fræŋk/", fa: "رک، صریح، بی‌پرده", ex: "People liked Duffy because they knew he would be frank with them.", exFa: "مردم دافی را دوست داشتند چون می‌دانستند با آن‌ها روراست است." },
+  { l: 12, w: "pollute", p: "v.", ipa: "/pəˈluːt/", fa: "آلوده کردن، کثیف کردن", ex: "The ocean is in danger of becoming polluted.", exFa: "اقیانوس در معرض خطر آلوده شدن است." },
+  { l: 12, w: "reveal", p: "v.", ipa: "/rɪˈviːl/", fa: "آشکار کردن، فاش کردن", ex: "The secret evidence was revealed after hours of questioning.", exFa: "مدارک پنهان بعد از ساعت‌ها بازجویی آشکار شدند." },
+  { l: 12, w: "prohibit", p: "v.", ipa: "/proʊˈhɪbɪt/", fa: "ممنوع کردن، قدغن کردن", ex: "Many homeowners prohibit others from walking on their property.", exFa: "بسیاری از صاحبان خانه عبور دیگران از ملکشان را ممنوع می‌کنند." },
+  { l: 12, w: "urgent", p: "adj.", ipa: "/ˈɜːrdʒənt/", fa: "فوری، اضطراری، مهم", ex: "The principal called an urgent meeting this morning.", exFa: "مدیر امروز صبح یک جلسه فوری تشکیل داد." },
+  { l: 12, w: "adequate", p: "adj.", ipa: "/ˈædɪkwət/", fa: "کافی، بسنده، مناسب", ex: "Rover was given an adequate amount of food for the whole day.", exFa: "به روور مقدار کافی غذا برای کل روز داده شد." },
+  { l: 12, w: "decrease", p: "v./n.", ipa: "/dɪˈkriːs/", fa: "کاهش یافتن، کم کردن", ex: "To improve business, the store owner decreased his prices.", exFa: "صاحب مغازه برای بهتر شدن فروش، قیمت‌هایش را کاهش داد." },
+  { l: 12, w: "audible", p: "adj.", ipa: "/ˈɔːdəbəl/", fa: "شنیدنی، قابل شنیدن", ex: "From across the room, the teacher's voice was barely audible.", exFa: "از آن طرف اتاق، صدای معلم به‌زحمت شنیده می‌شد." }
+];
+
+const LESSONS = ["all", "review", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const toFa = n => String(n).replace(/\d/g, d => FA_DIGITS[d]);
+
+function statusOf(word) {
+  try {
+    return localStorage.getItem("v504_w_" + word) || "new";
+  } catch (e) {
+    return "new";
+  }
+}
+
+function setStatus(word, st) {
+  try {
+    localStorage.setItem("v504_w_" + word, st);
+    touchStreak();
+  } catch (e) {}
+}
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function getStreak() {
+  try {
+    return parseInt(localStorage.getItem("v504_streak") || "0", 10) || 0;
+  } catch (e) { return 0; }
+}
+
+function touchStreak() {
+  try {
+    const today = todayKey();
+    const last = localStorage.getItem("v504_last_day");
+    if (last === today) return;
+    const yesterday = new Date(Date.now() - 86400000);
+    const yKey = yesterday.getFullYear() + "-" + String(yesterday.getMonth() + 1).padStart(2, "0") + "-" + String(yesterday.getDate()).padStart(2, "0");
+    const next = (last === yKey) ? getStreak() + 1 : 1;
+    localStorage.setItem("v504_streak", String(next));
+    localStorage.setItem("v504_last_day", today);
+  } catch (e) {}
+}
+
+let state = {
+  mode: "flash",
+  lesson: 1,
+  deck: [],
+  idx: 0,
+  flipped: false,
+  quizIdx: 0,
+  quizScore: 0,
+  quizAnswered: false,
+  quizList: []
+};
+
+try {
+  const savedLesson = sessionStorage.getItem("v504_lesson");
+  if (savedLesson === "all" || savedLesson === "review") state.lesson = savedLesson;
+  else if (savedLesson && Number(savedLesson) >= 1 && Number(savedLesson) <= 12) state.lesson = Number(savedLesson);
+} catch (e) {}
+
+function getFilteredWords() {
+  if (state.lesson === "all") return WORDS.slice();
+  if (state.lesson === "review") return WORDS.filter(x => statusOf(x.w) === "learning");
+  return WORDS.filter(x => x.l === state.lesson);
+}
+
+function rebuildDeck(keepIdx) {
+  const arr = getFilteredWords();
+  state.deck = arr;
+  if (!keepIdx || state.idx >= arr.length) state.idx = 0;
+  state.flipped = false;
+}
+
+function updateStats() {
+  const allMastered = WORDS.filter(x => statusOf(x.w) === "mastered").length;
+  document.getElementById("masteredTotal").textContent = toFa(allMastered) + "/" + toFa(WORDS.length);
+  document.getElementById("streakLabel").textContent = "استریک: " + toFa(getStreak()) + " روز";
+
+  const scope = state.lesson === "all" || state.lesson === "review" ? WORDS : WORDS.filter(x => x.l === state.lesson);
+  const m = scope.filter(x => statusOf(x.w) === "mastered").length;
+  const lr = scope.filter(x => statusOf(x.w) === "learning").length;
+  const pct = scope.length ? Math.round((m / scope.length) * 100) : 0;
+  const label = state.lesson === "all" || state.lesson === "review" ? "پیشرفت کل" : ("درس " + toFa(state.lesson));
+  document.getElementById("scopeLabel").innerHTML = label + ": <b>" + toFa(pct) + "٪</b>";
+  document.getElementById("scopeCounts").textContent = toFa(m) + " مسلط · " + toFa(lr) + " نیاز به مرور";
+  document.getElementById("barMastered").style.width = (scope.length ? (m / scope.length) * 100 : 0) + "%";
+  document.getElementById("barLearning").style.width = (scope.length ? (lr / scope.length) * 100 : 0) + "%";
+}
+
+function renderLessons() {
+  const strip = document.getElementById("lessonStrip");
+  strip.innerHTML = "";
+  LESSONS.forEach(l => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lesson-chip" + (state.lesson === l ? " active" : "");
+    if (l === "all") b.textContent = "همه (۱۴۴)";
+    else if (l === "review") {
+      const cnt = WORDS.filter(x => statusOf(x.w) === "learning").length;
+      b.textContent = "مرور (" + toFa(cnt) + ")";
+    } else {
+      b.textContent = "درس " + toFa(l);
+    }
+    b.addEventListener("click", () => {
+      state.lesson = l;
+      try { sessionStorage.setItem("v504_lesson", String(l)); } catch (e) {}
+      rebuildDeck(false);
+      renderLessons();
+      updateStats();
+      if (state.mode === "flash") renderFlash();
+      else if (state.mode === "quiz") startQuiz();
+      else renderList();
+    });
+    strip.appendChild(b);
+  });
+}
+
+function statusText(st) {
+  if (st === "mastered") return { text: "مسلط", cls: "status-mastered" };
+  if (st === "learning") return { text: "در حال مرور", cls: "status-learning" };
+  return { text: "جدید", cls: "status-new" };
+}
+
+const AUDIO_MAP = {"abandon":{"w":[1,0.0,0.764],"e":[1,0.0,3.575]},"keen":{"w":[1,1.364,2.025],"e":[1,4.175,6.207]},"jealous":{"w":[1,2.625,3.395],"e":[1,6.807,10.209]},"tact":{"w":[1,3.995,4.663],"e":[1,10.809,14.374]},"oath":{"w":[1,5.263,5.85],"e":[1,14.974,17.606]},"vacant":{"w":[1,6.45,7.139],"e":[1,18.206,20.93]},"hardship":{"w":[1,7.739,8.527],"e":[1,21.53,24.623]},"gallant":{"w":[1,9.127,9.769],"e":[1,25.223,28.161]},"data":{"w":[1,10.369,10.9],"e":[1,28.761,31.754]},"unaccustomed":{"w":[1,11.5,12.457],"e":[1,32.354,35.697]},"bachelor":{"w":[1,13.057,13.745],"e":[1,36.297,39.303]},"qualify":{"w":[1,14.345,14.918],"e":[1,39.903,42.78]},"corpse":{"w":[2,0.0,0.67],"e":[2,0.0,3.746]},"conceal":{"w":[2,1.27,2.099],"e":[2,4.346,7.221]},"dismal":{"w":[2,2.699,3.321],"e":[2,7.821,11.668]},"frigid":{"w":[2,3.921,4.59],"e":[2,12.268,15.949]},"inhabit":{"w":[2,5.19,6.025],"e":[2,16.549,19.352]},"numb":{"w":[2,6.625,7.279],"e":[2,19.952,22.69]},"peril":{"w":[2,7.879,8.412],"e":[2,23.29,26.61]},"recline":{"w":[2,9.012,9.831],"e":[2,27.21,29.951]},"shriek":{"w":[2,10.431,11.064],"e":[2,30.551,33.067]},"sinister":{"w":[2,11.664,12.42],"e":[2,33.667,36.857]},"tempt":{"w":[2,13.02,13.58],"e":[2,37.457,40.557]},"wager":{"w":[2,14.18,14.787],"e":[2,41.157,43.295]},"typical":{"w":[3,0.0,0.692],"e":[3,0.0,3.583]},"minimum":{"w":[3,1.292,2.086],"e":[3,4.183,7.575]},"scarce":{"w":[3,2.686,3.737],"e":[3,8.175,11.023]},"annual":{"w":[3,4.337,5.207],"e":[3,11.623,14.685]},"persuade":{"w":[3,5.807,6.79],"e":[3,15.285,18.807]},"essential":{"w":[3,7.39,8.28],"e":[3,19.407,23.06]},"blend":{"w":[3,8.88,9.59],"e":[3,23.66,26.034]},"visible":{"w":[3,10.19,11.034],"e":[3,26.634,29.046]},"expensive":{"w":[3,11.634,12.717],"e":[3,29.646,32.227]},"beau":{"w":[3,13.317,14.095],"e":[3,32.827,36.135]},"devise":{"w":[3,14.695,15.707],"e":[3,36.735,39.9]},"wholesale":{"w":[3,16.307,17.264],"e":[3,40.5,44.161]},"vapor":{"w":[4,0.0,0.858],"e":[4,0.0,3.761]},"eliminate":{"w":[4,1.458,2.366],"e":[4,4.361,8.272]},"villain":{"w":[4,2.966,3.676],"e":[4,8.872,12.527]},"dense":{"w":[4,4.276,4.954],"e":[4,13.127,15.534]},"utilize":{"w":[4,5.554,6.612],"e":[4,16.134,18.652]},"humid":{"w":[4,7.212,7.875],"e":[4,19.252,23.623]},"theory":{"w":[4,8.475,9.194],"e":[4,24.223,27.778]},"descend":{"w":[4,9.794,10.527],"e":[4,28.378,31.442]},"circulate":{"w":[4,11.127,12.093],"e":[4,32.042,35.408]},"enormous":{"w":[4,12.693,13.633],"e":[4,36.008,39.616]},"predict":{"w":[4,14.233,14.959],"e":[4,40.216,42.973]},"vanish":{"w":[4,15.559,16.332],"e":[4,43.573,47.297]},"tradition":{"w":[5,0.0,0.828],"e":[5,0.0,4.349]},"rural":{"w":[5,1.428,2.274],"e":[5,4.949,8.138]},"burden":{"w":[5,2.874,3.704],"e":[5,8.738,11.953]},"campus":{"w":[5,4.304,5.209],"e":[5,12.553,16.136]},"majority":{"w":[5,5.809,6.686],"e":[5,16.736,19.646]},"assemble":{"w":[5,7.286,8.201],"e":[5,20.246,22.648]},"explore":{"w":[5,8.801,9.838],"e":[5,23.248,26.37]},"topic":{"w":[5,10.438,11.219],"e":[5,26.97,29.913]},"debate":{"w":[5,11.819,12.481],"e":[5,30.513,32.93]},"evade":{"w":[5,13.081,13.864],"e":[5,33.53,36.446]},"probe":{"w":[5,14.464,15.174],"e":[5,37.046,39.915]},"reform":{"w":[5,15.774,16.572],"e":[5,40.515,44.508]},"approach":{"w":[6,0.0,0.824],"e":[6,0.0,2.702]},"detect":{"w":[6,1.424,2.266],"e":[6,3.302,6.998]},"defect":{"w":[6,2.866,3.727],"e":[6,7.598,11.481]},"employee":{"w":[6,4.327,5.307],"e":[6,12.081,14.682]},"neglect":{"w":[6,5.907,6.832],"e":[6,15.282,18.912]},"deceive":{"w":[6,7.432,8.244],"e":[6,19.512,22.755]},"undoubtedly":{"w":[6,8.844,9.897],"e":[6,23.355,27.226]},"popular":{"w":[6,10.497,11.251],"e":[6,27.826,30.036]},"thorough":{"w":[6,11.851,12.563],"e":[6,30.636,34.017]},"client":{"w":[6,13.163,13.989],"e":[6,34.617,37.326]},"comprehensive":{"w":[6,14.589,15.695],"e":[6,37.926,42.037]},"defraud":{"w":[6,16.295,17.013],"e":[6,42.637,46.634]},"postpone":{"w":[7,0.0,1.009],"e":[7,0.0,4.092]},"consent":{"w":[7,1.609,2.382],"e":[7,4.692,7.344]},"massive":{"w":[7,2.982,3.639],"e":[7,7.944,10.932]},"capsule":{"w":[7,4.239,4.845],"e":[7,11.532,14.884]},"preserve":{"w":[7,5.445,6.088],"e":[7,15.484,18.241]},"denounce":{"w":[7,6.688,7.385],"e":[7,18.841,21.946]},"unique":{"w":[7,7.985,8.611],"e":[7,22.546,25.403]},"torrent":{"w":[7,9.211,9.766],"e":[7,26.003,28.343]},"resent":{"w":[7,10.366,10.974],"e":[7,28.943,31.07]},"molest":{"w":[7,11.574,12.226],"e":[7,31.67,34.425]},"gloomy":{"w":[7,12.826,13.552],"e":[7,35.025,37.755]},"unforeseen":{"w":[7,14.152,15.351],"e":[7,38.355,40.798]},"exaggerate":{"w":[8,0.0,1.229],"e":[8,0.0,3.241]},"amateur":{"w":[8,1.829,2.591],"e":[8,3.841,6.467]},"mediocre":{"w":[8,3.191,4.1],"e":[8,7.067,10.166]},"variety":{"w":[8,4.7,5.462],"e":[8,10.766,13.423]},"valid":{"w":[8,6.062,6.72],"e":[8,14.023,16.805]},"survive":{"w":[8,7.32,8.104],"e":[8,17.405,20.942]},"weird":{"w":[8,8.704,9.302],"e":[8,21.542,24.623]},"prominent":{"w":[8,9.902,10.467],"e":[8,25.223,27.599]},"security":{"w":[8,11.067,11.801],"e":[8,28.199,31.671]},"bulky":{"w":[8,12.401,12.964],"e":[8,32.271,36.326]},"reluctant":{"w":[8,13.564,14.392],"e":[8,36.926,40.285]},"obvious":{"w":[8,14.992,15.974],"e":[8,40.885,43.949]},"vicinity":{"w":[9,0.0,0.785],"e":[9,0.0,2.863]},"century":{"w":[9,1.385,2.116],"e":[9,3.463,6.635]},"rage":{"w":[9,2.716,3.487],"e":[9,7.235,10.132]},"document":{"w":[9,4.087,4.904],"e":[9,10.732,13.838]},"conclude":{"w":[9,5.504,6.23],"e":[9,14.438,17.168]},"undeniable":{"w":[9,6.83,7.824],"e":[9,17.768,21.217]},"resist":{"w":[9,8.424,9.226],"e":[9,21.817,24.405]},"lack":{"w":[9,9.826,10.34],"e":[9,25.005,27.694]},"ignore":{"w":[9,10.94,11.745],"e":[9,28.294,31.568]},"challenge":{"w":[9,12.345,13.274],"e":[9,32.168,34.94]},"miniature":{"w":[9,13.874,14.568],"e":[9,35.54,38.699]},"source":{"w":[9,15.168,15.833],"e":[9,39.299,42.896]},"excel":{"w":[10,0.0,0.683],"e":[10,0.0,2.232]},"feminine":{"w":[10,1.283,1.955],"e":[10,2.832,5.779]},"mount":{"w":[10,2.555,3.154],"e":[10,6.379,8.929]},"compete":{"w":[10,3.754,4.434],"e":[10,9.529,12.646]},"dread":{"w":[10,5.034,5.511],"e":[10,13.246,16.266]},"masculine":{"w":[10,6.111,6.91],"e":[10,16.866,19.416]},"menace":{"w":[10,7.51,8.237],"e":[10,20.016,22.552]},"tendency":{"w":[10,8.837,9.702],"e":[10,23.152,26.101]},"underestimate":{"w":[10,10.302,11.197],"e":[10,26.701,30.09]},"victorious":{"w":[10,11.797,12.8],"e":[10,30.69,33.745]},"numerous":{"w":[10,13.4,14.229],"e":[10,34.345,36.843]},"flexible":{"w":[10,14.829,15.499],"e":[10,37.443,40.875]},"evidence":{"w":[11,0.0,0.812],"e":[11,0.0,3.72]},"solitary":{"w":[11,1.412,2.601],"e":[11,4.32,7.458]},"vision":{"w":[11,3.201,3.898],"e":[11,8.058,11.221]},"frequent":{"w":[11,4.498,5.404],"e":[11,11.821,14.815]},"glimpse":{"w":[11,6.004,6.77],"e":[11,15.415,18.222]},"recent":{"w":[11,7.37,8.114],"e":[11,18.822,21.917]},"decade":{"w":[11,8.714,9.322],"e":[11,22.517,25.24]},"hesitate":{"w":[11,9.922,10.703],"e":[11,25.84,28.421]},"absurd":{"w":[11,11.303,12.202],"e":[11,29.021,31.73]},"conflict":{"w":[11,12.802,13.522],"e":[11,32.33,35.098]},"minority":{"w":[11,14.122,14.944],"e":[11,35.698,38.928]},"fiction":{"w":[11,15.544,16.262],"e":[11,39.528,42.827]},"ignite":{"w":[12,0.0,0.887],"e":[12,0.0,2.873]},"abolish":{"w":[12,1.487,2.529],"e":[12,3.473,6.467]},"urban":{"w":[12,3.129,3.725],"e":[12,7.067,10.296]},"population":{"w":[12,4.325,5.129],"e":[12,10.896,13.929]},"frank":{"w":[12,5.729,6.244],"e":[12,14.529,17.473]},"pollute":{"w":[12,6.844,7.448],"e":[12,18.073,20.37]},"reveal":{"w":[12,8.048,8.694],"e":[12,20.97,24.203]},"prohibit":{"w":[12,9.294,10.04],"e":[12,24.803,28.064]},"urgent":{"w":[12,10.64,11.224],"e":[12,28.664,31.061]},"adequate":{"w":[12,11.824,12.519],"e":[12,31.661,34.783]},"decrease":{"w":[12,13.119,13.938],"e":[12,35.383,38.207]},"audible":{"w":[12,14.538,15.141],"e":[12,38.807,42.286]}};
+const audioCache = {};
+let currentAudio = null;
+let stopPoll = null;
+let activeSpeakBtn = null;
+let playSeq = 0;
+
+function stopPlayback() {
+  playSeq++;
+  if (stopPoll) { clearInterval(stopPoll); stopPoll = null; }
+  if (currentAudio) {
+    try { currentAudio.pause(); } catch (e) {}
+    currentAudio = null;
+  }
+  if (activeSpeakBtn) {
+    activeSpeakBtn.classList.remove("playing");
+    if (activeSpeakBtn.dataset.label) activeSpeakBtn.textContent = activeSpeakBtn.dataset.label;
+    activeSpeakBtn = null;
+  }
+}
+
+function getAudioEl(key) {
+  if (!audioCache[key]) {
+    const el = new Audio("audio/" + key + ".mp3");
+    el.preload = "auto";
+    el.playsInline = true;
+    audioCache[key] = el;
+  }
+  return audioCache[key];
+}
+
+function playClip(kind, word, btn, ev) {
+  if (ev) ev.stopPropagation();
+  const slug = String(word || "").trim().toLowerCase();
+  const entry = AUDIO_MAP[slug] && AUDIO_MAP[slug][kind];
+  if (!entry) return;
+  const [lesson, start, end] = entry;
+  const key = kind + lesson;
+
+  stopPlayback();
+  const mySeq = playSeq;
+  const el = getAudioEl(key);
+  currentAudio = el;
+
+  if (btn) {
+    activeSpeakBtn = btn;
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.classList.add("playing");
+    btn.textContent = kind === "w" ? "🔊 در حال پخش…" : "🔊 پخش مثال…";
+  }
+
+  const startWatch = () => {
+    if (mySeq !== playSeq) return;
+    stopPoll = setInterval(() => {
+      if (mySeq !== playSeq) { clearInterval(stopPoll); stopPoll = null; return; }
+      if (el.ended || el.currentTime >= end) {
+        stopPlayback();
+      }
+    }, 35);
+  };
+
+  const seekAndPlay = () => {
+    if (mySeq !== playSeq) return;
+    try {
+      el.currentTime = Math.max(0, start);
+    } catch (e) {}
+    const p = el.play();
+    startWatch();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        if (mySeq === playSeq) stopPlayback();
+      });
+    }
+  };
+
+  if (el.readyState >= 1) {
+    seekAndPlay();
+  } else {
+    const onReady = () => {
+      el.removeEventListener("loadedmetadata", onReady);
+      el.removeEventListener("error", onErr);
+      if (mySeq !== playSeq) return;
+      seekAndPlay();
+    };
+    const onErr = () => {
+      el.removeEventListener("loadedmetadata", onReady);
+      el.removeEventListener("error", onErr);
+      if (mySeq === playSeq) stopPlayback();
+    };
+    el.addEventListener("loadedmetadata", onReady);
+    el.addEventListener("error", onErr);
+    el.play().then(() => {
+      if (mySeq !== playSeq) return;
+      if (el.readyState >= 1) {
+        el.removeEventListener("loadedmetadata", onReady);
+        el.removeEventListener("error", onErr);
+        try { el.currentTime = Math.max(0, start); } catch (e) {}
+        startWatch();
+      }
+    }).catch(() => {});
+  }
+}
+
+function warmLessonAudio(lesson) {
+  if (typeof lesson === "number" && lesson >= 1 && lesson <= 12) {
+    getAudioEl("w" + lesson);
+    getAudioEl("e" + lesson);
+  }
+}
+
+function renderFlash() {
+  const area = document.getElementById("cardArea");
+  const acts = document.getElementById("deckActions");
+  const nav = document.getElementById("navRow");
+  const counter = document.getElementById("cardCounter");
+
+  if (!state.deck.length) {
+    counter.textContent = "۰ کارت";
+    acts.classList.add("hidden");
+    nav.classList.add("hidden");
+    area.innerHTML = `<div class="empty-state"><h3>همه لغات این بخش مرتب‌اند!</h3><p>${state.lesson === "review" ? "فعلاً هیچ لغتی در صف «مرور دوباره» نداری. روی یکی از درس‌ها بزن و شروع کن." : "یک درس دیگر انتخاب کن."}</p></div>`;
+    return;
+  }
+
+  acts.classList.remove("hidden");
+  nav.classList.remove("hidden");
+  const item = state.deck[state.idx];
+  warmLessonAudio(item.l);
+  const st = statusOf(item.w);
+  const stMeta = statusText(st);
+  counter.textContent = "کارت " + toFa(state.idx + 1) + " از " + toFa(state.deck.length);
+
+  area.innerHTML = `
+    <div class="card-stack">
+      <div class="flashcard ${state.flipped ? "flipped" : ""}" id="activeCard" role="button" tabindex="0" aria-label="برگرداندن کارت">
+        <div class="face front">
+          <div class="card-top">
+            <span class="lesson-badge">درس ${toFa(item.l)}</span>
+            <span class="status-tag ${stMeta.cls}">${stMeta.text}</span>
+          </div>
+          <div class="word-center">
+            <div class="word-en">${item.w}</div>
+            <div class="word-pos">${item.p}</div>
+            <div class="word-ipa">${item.ipa}</div>
+          </div>
+          <div class="card-bottom">
+            <button type="button" class="speak-btn" id="speakFront">🔊 تلفظ</button>
+            <span class="flip-hint">برای دیدن معنی بزن</span>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="card-top">
+            <span class="lesson-badge">${item.w}</span>
+            <span class="status-tag ${stMeta.cls}">${stMeta.text}</span>
+          </div>
+          <div class="meaning-block">
+            <div class="meaning-fa">${item.fa}</div>
+            <div class="example-box">
+              <div class="example-en">${item.ex}</div>
+              <div class="example-fa">${item.exFa}</div>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <button type="button" class="speak-btn" id="speakBack">🔊 مثال</button>
+            <span class="flip-hint">برگشت به روی کارت</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const cardEl = document.getElementById("activeCard");
+  cardEl.addEventListener("click", () => {
+    state.flipped = !state.flipped;
+    cardEl.classList.toggle("flipped", state.flipped);
+  });
+  cardEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      state.flipped = !state.flipped;
+      cardEl.classList.toggle("flipped", state.flipped);
+    }
+  });
+  document.getElementById("speakFront").addEventListener("click", e => playClip("w", item.w, e.currentTarget, e));
+  document.getElementById("speakBack").addEventListener("click", e => playClip("e", item.w, e.currentTarget, e));
+}
+
+function advance(delta) {
+  if (!state.deck.length) return;
+  stopPlayback();
+  state.idx = (state.idx + delta + state.deck.length) % state.deck.length;
+  state.flipped = false;
+  renderFlash();
+}
+
+function markCurrent(newSt) {
+  if (!state.deck.length) return;
+  const cur = state.deck[state.idx];
+  setStatus(cur.w, newSt);
+  updateStats();
+  renderLessons();
+  if (state.lesson === "review" && newSt === "mastered") {
+    rebuildDeck(true);
+    renderFlash();
+    return;
+  }
+  advance(1);
+}
+
+// Quiz logic
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startQuiz() {
+  const pool = getFilteredWords();
+  state.quizList = shuffle(pool).slice(0, Math.min(pool.length, 8));
+  state.quizIdx = 0;
+  state.quizScore = 0;
+  state.quizAnswered = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("viewQuiz");
+  if (!state.quizList.length) {
+    box.innerHTML = `<div class="empty-state"><h3>لغتی برای آزمون پیدا نشد</h3><p>یک درس دیگر انتخاب کن تا آزمون ۴ گزینه‌ای شروع بشه.</p></div>`;
+    return;
+  }
+  if (state.quizIdx >= state.quizList.length) {
+    const total = state.quizList.length;
+    box.innerHTML = `
+      <div class="quiz-card" style="text-align:center;">
+        <h2 style="margin:4px 0 0;font-size:22px;">نتیجه آزمون</h2>
+        <div style="font-size:38px;font-weight:800;color:var(--good);margin:6px 0;">${toFa(state.quizScore)} / ${toFa(total)}</div>
+        <p style="margin:0;color:var(--ink-muted);font-size:14px;">${state.quizScore === total ? "عالی بود! همه رو درست زدی." : "خوبه! هر لغتی رو اشتباه زدی رفت تو صف مرور دوباره."}</p>
+        <button type="button" class="quiz-next" id="quizRestart">آزمون جدید</button>
+      </div>`;
+    document.getElementById("quizRestart").addEventListener("click", startQuiz);
+    return;
+  }
+
+  const q = state.quizList[state.quizIdx];
+  const distractors = shuffle(WORDS.filter(x => x.w !== q.w)).slice(0, 3);
+  const options = shuffle([q, ...distractors]);
+  state.quizAnswered = false;
+
+  box.innerHTML = `
+    <div class="quiz-card">
+      <div class="card-top">
+        <span class="lesson-badge">سؤال ${toFa(state.quizIdx + 1)} از ${toFa(state.quizList.length)}</span>
+        <span class="lesson-badge">امتیاز: ${toFa(state.quizScore)}</span>
+      </div>
+      <div class="quiz-prompt">
+        <div class="word-en">${q.w}</div>
+        <div class="word-ipa">${q.ipa}</div>
+      </div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div id="quizFeedback" class="quiz-feedback hidden"></div>
+      <button type="button" class="quiz-next hidden" id="quizNextBtn">${state.quizIdx + 1 === state.quizList.length ? "دیدن نتیجه" : "سؤال بعدی"}</button>
+    </div>`;
+
+  const optsEl = document.getElementById("quizOpts");
+  options.forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "quiz-opt";
+    b.textContent = opt.fa;
+    b.addEventListener("click", () => {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const all = optsEl.querySelectorAll(".quiz-opt");
+      all.forEach((btn, idx) => {
+        if (options[idx].w === q.w) btn.classList.add("correct");
+      });
+      if (opt.w === q.w) {
+        state.quizScore++;
+        setStatus(q.w, "mastered");
+      } else {
+        b.classList.add("wrong");
+        setStatus(q.w, "learning");
+      }
+      updateStats();
+      renderLessons();
+      const fb = document.getElementById("quizFeedback");
+      fb.innerHTML = `<div style="direction:ltr;text-align:left;font-weight:700;margin-bottom:4px;">${q.ex}</div><div>${q.exFa}</div>`;
+      fb.classList.remove("hidden");
+      document.getElementById("quizNextBtn").classList.remove("hidden");
+    });
+    optsEl.appendChild(b);
+  });
+
+  document.getElementById("quizNextBtn").addEventListener("click", () => {
+    state.quizIdx++;
+    renderQuiz();
+  });
+}
+
+// List mode
+function renderList() {
+  const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  const base = getFilteredWords();
+  const items = q ? base.filter(x => x.w.toLowerCase().includes(q) || x.fa.includes(q)) : base;
+  const box = document.getElementById("wordList");
+  box.innerHTML = "";
+  if (!items.length) {
+    box.innerHTML = `<div class="empty-state"><p>لغتی با این جست‌وجو پیدا نشد.</p></div>`;
+    return;
+  }
+  items.forEach(item => {
+    const st = statusOf(item.w);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "list-item";
+    btn.innerHTML = `
+      <div class="li-left">
+        <span class="li-dot dot-${st}"></span>
+        <div>
+          <div class="li-en">${item.w}</div>
+          <div class="li-fa">${item.fa}</div>
+        </div>
+      </div>
+      <span class="li-lesson">درس ${toFa(item.l)}</span>
+    `;
+    btn.addEventListener("click", () => {
+      state.mode = "flash";
+      switchMode("flash");
+      const targetIdx = state.deck.findIndex(d => d.w === item.w);
+      if (targetIdx >= 0) {
+        state.idx = targetIdx;
+      } else {
+        state.lesson = item.l;
+        rebuildDeck(false);
+        state.idx = Math.max(0, state.deck.findIndex(d => d.w === item.w));
+        renderLessons();
+        updateStats();
+      }
+      state.flipped = false;
+      renderFlash();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    box.appendChild(btn);
+  });
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  document.getElementById("tabFlash").classList.toggle("active", mode === "flash");
+  document.getElementById("tabQuiz").classList.toggle("active", mode === "quiz");
+  document.getElementById("tabList").classList.toggle("active", mode === "list");
+
+  document.getElementById("viewFlash").classList.toggle("hidden", mode !== "flash");
+  document.getElementById("viewQuiz").classList.toggle("hidden", mode !== "quiz");
+  document.getElementById("viewList").classList.toggle("hidden", mode !== "list");
+
+  if (mode === "flash") renderFlash();
+  if (mode === "quiz") startQuiz();
+  if (mode === "list") renderList();
+}
+
+// Wire controls
+document.getElementById("tabFlash").addEventListener("click", () => switchMode("flash"));
+document.getElementById("tabQuiz").addEventListener("click", () => switchMode("quiz"));
+document.getElementById("tabList").addEventListener("click", () => switchMode("list"));
+
+document.getElementById("btnGood").addEventListener("click", () => markCurrent("mastered"));
+document.getElementById("btnAgain").addEventListener("click", () => markCurrent("learning"));
+document.getElementById("btnPrev").addEventListener("click", () => advance(-1));
+document.getElementById("btnNext").addEventListener("click", () => advance(1));
+document.getElementById("btnFlip").addEventListener("click", () => {
+  const c = document.getElementById("activeCard");
+  if (!c) return;
+  state.flipped = !state.flipped;
+  c.classList.toggle("flipped", state.flipped);
+});
+document.getElementById("shuffleBtn").addEventListener("click", () => {
+  state.deck = shuffle(state.deck);
+  state.idx = 0;
+  state.flipped = false;
+  renderFlash();
+});
+document.getElementById("searchBox").addEventListener("input", renderList);
+
+// Boot
+rebuildDeck(false);
+renderLessons();
+updateStats();
+renderFlash();
+</script>
+<script>
+(function () {
+  function initTg() {
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        var wa = window.Telegram.WebApp;
+        wa.ready();
+        wa.expand();
+        var top = 0;
+        if (wa.safeAreaInset && typeof wa.safeAreaInset.top === "number") top += wa.safeAreaInset.top;
+        if (wa.contentSafeAreaInset && typeof wa.contentSafeAreaInset.top === "number") top += wa.contentSafeAreaInset.top;
+        if (top > 0) document.documentElement.style.setProperty("--tg-top", top + "px");
+      }
+    } catch (e) {}
+  }
+  initTg();
+
+  var noticeEl = document.createElement("div");
+  noticeEl.className = "tg-notice";
+  noticeEl.setAttribute("role", "status");
+  noticeEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(noticeEl);
+
+  var noticeTimer = null;
+  function showNotice(msg) {
+    noticeEl.textContent = msg;
+    noticeEl.classList.add("show");
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { noticeEl.classList.remove("show"); }, 2400);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var target = ev.target;
+    var link = target && target.closest ? target.closest("[data-tg-prompt]") : null;
+    if (!link) return;
+    ev.preventDefault();
+    showNotice("این بخش فقط داخل چت اپ پیکل فعال است");
+  });
+})();
+</script>
+</body>
+</html>
