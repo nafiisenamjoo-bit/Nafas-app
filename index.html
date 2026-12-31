@@ -29,6 +29,8 @@
     --card-duo-soft: #e2f2da;
     --card-sham: #7a5a2c;
     --card-sham-soft: #f1e5cf;
+    --card-sales: #a8564e;
+    --card-sales-soft: #f6e4e0;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -51,6 +53,8 @@
       --card-duo-soft: #1f3020;
       --card-sham: #e0bc82;
       --card-sham-soft: #32291a;
+      --card-sales: #e6a199;
+      --card-sales-soft: #3a2624;
     }
   }
 
@@ -150,6 +154,7 @@
   .card.vocab .icon { background: var(--card-vocab-soft); color: var(--card-vocab); }
   .card.duo .icon { background: var(--card-duo-soft); color: var(--card-duo); }
   .card.sham .icon { background: var(--card-sham-soft); color: var(--card-sham); }
+  .card.sales .icon { background: var(--card-sales-soft); color: var(--card-sales); }
 
   .meta { flex: 1; min-width: 0; }
 
@@ -278,6 +283,22 @@
         <span class="meta">
           <span class="name">تقویم ۳۰ روزه شامادورا</span>
           <span class="sub">برنامه پست و استوری پیج</span>
+        </span>
+        <span class="chev" aria-hidden="true">‹</span>
+      </a>
+
+      <a class="card sales" href="sales-manager/index.html">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.5 8.5h13l-1 11.5h-11z"/>
+            <path d="M9 8.5a3 3 0 0 1 6 0"/>
+            <path d="M9.5 12.5h5"/>
+            <path d="M9.5 16h3"/>
+          </svg>
+        </span>
+        <span class="meta">
+          <span class="name">مدیریت فروش شامادورا</span>
+          <span class="sub">ثبت سفارش، سود و کاتالوگ محصولات</span>
         </span>
         <span class="chev" aria-hidden="true">‹</span>
       </a>
