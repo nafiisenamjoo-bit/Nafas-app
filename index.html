@@ -31,6 +31,8 @@
     --card-sham-soft: #f1e5cf;
     --card-sales: #a8564e;
     --card-sales-soft: #f6e4e0;
+    --card-months: #4a5aa8;
+    --card-months-soft: #e7eaf7;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -55,6 +57,8 @@
       --card-sham-soft: #32291a;
       --card-sales: #e6a199;
       --card-sales-soft: #3a2624;
+      --card-months: #a8b6f0;
+      --card-months-soft: #232a44;
     }
   }
 
@@ -155,6 +159,7 @@
   .card.duo .icon { background: var(--card-duo-soft); color: var(--card-duo); }
   .card.sham .icon { background: var(--card-sham-soft); color: var(--card-sham); }
   .card.sales .icon { background: var(--card-sales-soft); color: var(--card-sales); }
+  .card.months .icon { background: var(--card-months-soft); color: var(--card-months); }
 
   .meta { flex: 1; min-width: 0; }
 
@@ -299,6 +304,25 @@
         <span class="meta">
           <span class="name">مدیریت فروش شامادورا</span>
           <span class="sub">ثبت سفارش، سود و کاتالوگ محصولات</span>
+        </span>
+        <span class="chev" aria-hidden="true">‹</span>
+      </a>
+
+      <a class="card months" href="english-months/index.html">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3"/>
+            <path d="M3.5 9.8h17"/>
+            <path d="M8 3v4"/>
+            <path d="M16 3v4"/>
+            <path d="M10 13.4v4.4"/>
+            <path d="M10 13.4l-1.3.9"/>
+            <path d="M13.4 14.1c.2-.7.9-1.1 1.7-1.1.9 0 1.6.6 1.6 1.4 0 1.5-3.3 2.2-3.3 3.8h3.4"/>
+          </svg>
+        </span>
+        <span class="meta">
+          <span class="name">ماه‌های میلادی</span>
+          <span class="sub">شماره ۱ تا ۱۲، تلفظ صوتی و املای حرف‌به‌حرف</span>
         </span>
         <span class="chev" aria-hidden="true">‹</span>
       </a>

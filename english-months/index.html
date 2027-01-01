@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ماه‌های میلادی</title>
+<style>
+/*
+  Three physical things this page could be:
+  1. A wooden desk flip-calendar with twelve seasonal tear-off cards (buttercream desk ground #FBF6EC, crisp white paper cards, seasonal ink stamps).
+  2. A steel filing cabinet with numbered monthly tab folders (brushed gray #DCE0E3, manila dividers).
+  3. A painted astronomical star-wheel showing the twelve months around a night sky (deep indigo #151C36).
+
+  Chosen: #1 — A warm buttercream desk flip-calendar deck, tactile and calm for everyday English practice alongside Duolingo & 504.
+  Ground: #FBF6EC (light) / #181613 (dark). Cards carry the real season ink:
+  - Winter (12, 1, 2): slate blue #3872A3
+  - Spring (3, 4, 5): sage green #2E7D5B
+  - Summer (6, 7, 8): warm amber #B87314
+  - Autumn (9, 10, 11): terracotta #BD5236
+*/
+:root {
+  --bg: #FBF6EC;
+  --surface: #FFFDF8;
+  --surface-2: #F3ECDF;
+  --ink: #25211B;
+  --muted: #6E6559;
+  --line: #E5DAC8;
+  --accent: #2E7D5B;
+  --accent-soft: #E5F3EC;
+  --bad: #C03E35;
+  --bad-soft: #FBEAE8;
+  --winter: #356E9E;
+  --winter-soft: #E8F1F8;
+  --spring: #2C7A58;
+  --spring-soft: #E6F4EC;
+  --summer: #B67312;
+  --summer-soft: #FBF1DF;
+  --autumn: #BA5034;
+  --autumn-soft: #FBEBE6;
+  --shadow: 0 3px 12px rgba(45, 36, 22, 0.08);
+  --shadow-lg: 0 12px 32px rgba(38, 29, 16, 0.18);
+  --r: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181613;
+    --surface: #23201B;
+    --surface-2: #2E2A23;
+    --ink: #F5EFE4;
+    --muted: #B6ACA0;
+    --line: #3A342B;
+    --accent: #52B88C;
+    --accent-soft: #1D352B;
+    --bad: #EC766C;
+    --bad-soft: #3B201D;
+    --winter: #6EB0E6;
+    --winter-soft: #1C2E3F;
+    --spring: #5EC295;
+    --spring-soft: #193127;
+    --summer: #F0B454;
+    --summer-soft: #382B16;
+    --autumn: #EA8567;
+    --autumn-soft: #3A221B;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; line-height: 1.5; overflow-x: hidden; }
+body { padding: 14px 14px calc(28px + env(safe-area-inset-bottom)); }
+.wrap { max-width: 820px; margin: 0 auto; min-width: 0; }
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.brand h1 { font-family: 'Jua', system-ui, sans-serif; font-size: 24px; margin: 0; line-height: 1.25; }
+.brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.prog-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px; text-align: center; box-shadow: var(--shadow); flex-shrink: 0; min-width: 96px; }
+.prog-num { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: var(--accent); direction: ltr; display: block; line-height: 1.2; }
+.prog-lbl { font-size: 11px; color: var(--muted); }
+
+/* Seasonal progress bar */
+.bar-track { height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--line); }
+.bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--winter), var(--spring), var(--summer), var(--autumn)); border-radius: 999px; transition: width 0.35s ease; }
+
+/* Tabs */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--surface-2); padding: 5px; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 16px; }
+.tab { min-height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.18s ease; }
+.tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.tab:active { transform: scale(0.97); }
+
+/* Season chips */
+.season-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.s-pill { min-height: 36px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 0 12px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.s-pill .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.s-pill.active { color: var(--ink); border-color: var(--ink); background: var(--surface-2); }
+
+/* Grid of 12 flip-calendar cards */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+@media (min-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 780px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.mcard {
+  position: relative;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 12px 12px 13px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 126px;
+  justify-content: space-between;
+  color: var(--ink);
+  font: inherit;
+}
+.mcard:active { transform: scale(0.96); }
+.mcard .hole-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.mcard .num-badge {
+  font-family: 'Barlow Condensed', 'JetBrains Mono', sans-serif;
+  font-size: 20px; font-weight: 800; line-height: 1;
+  padding: 4px 10px; border-radius: 999px; direction: ltr;
+  color: var(--sc); background: var(--sc-soft);
+}
+.mcard .done-mark {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--line); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; color: transparent; background: var(--surface-2);
+}
+.mcard.learned { border-color: var(--sc); }
+.mcard.learned .done-mark { background: var(--sc); border-color: var(--sc); color: #FFF; }
+.mcard .en { font-size: 20px; font-weight: 800; direction: ltr; letter-spacing: 0.2px; line-height: 1.2; margin-top: 2px; }
+.mcard .fa-pr { font-size: 13px; color: var(--sc); font-weight: 700; line-height: 1.25; }
+.mcard .fa-nm { font-size: 13px; color: var(--muted); line-height: 1.25; }
+
+.winter { --sc: var(--winter); --sc-soft: var(--winter-soft); }
+.spring { --sc: var(--spring); --sc-soft: var(--spring-soft); }
+.summer { --sc: var(--summer); --sc-soft: var(--summer-soft); }
+.autumn { --sc: var(--autumn); --sc-soft: var(--autumn-soft); }
+
+/* Detail Sheet Modal */
+.backdrop { position: fixed; inset: 0; background: rgba(18, 14, 9, 0.56); display: none; align-items: flex-end; justify-content: center; z-index: 50; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+.backdrop.open { display: flex; }
+@media (min-width: 600px) { .backdrop { align-items: center; } }
+.sheet {
+  width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+  background: var(--surface); border-radius: 26px; border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-lg); padding: 16px 16px 20px;
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.icon-btn { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn:active { transform: scale(0.94); }
+.season-tag { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; color: var(--sc); background: var(--sc-soft); }
+
+.hero-card {
+  background: var(--sc-soft); border: 1.5px solid var(--sc); border-radius: 22px;
+  padding: 16px 14px; text-align: center; margin-bottom: 14px;
+}
+.hero-num { font-family: 'Barlow Condensed', sans-serif; font-size: 46px; font-weight: 800; color: var(--sc); line-height: 1; direction: ltr; }
+.hero-en { font-size: 36px; font-weight: 800; color: var(--ink); direction: ltr; line-height: 1.15; margin-top: 4px; letter-spacing: 0.4px; }
+.hero-fa { font-size: 17px; font-weight: 700; color: var(--ink); margin-top: 6px; }
+.hero-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* Letter tiles */
+.block-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
+.spell-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: ltr; margin-bottom: 14px; }
+.tile {
+  min-width: 34px; height: 44px; padding: 0 6px; border-radius: 12px;
+  background: var(--surface-2); border: 1.5px solid var(--line);
+  font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink);
+}
+.tile.vowel { background: var(--sc-soft); border-color: var(--sc); color: var(--sc); }
+
+/* Pronunciation lines — strictly separated RTL/LTR */
+.pron-box { background: var(--surface-2); border-radius: 16px; padding: 11px 14px; text-align: center; margin-bottom: 12px; border: 1px solid var(--line); }
+.pron-fa { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.pron-ipa { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted); direction: ltr; margin-top: 4px; }
+
+/* Audio buttons */
+.audio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+.btn {
+  min-height: 48px; border-radius: 15px; border: 1.5px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 8px 12px; transition: transform 0.12s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.96); }
+.btn.primary { background: var(--sc); border-color: var(--sc); color: #FFF; }
+.btn.playing { transform: scale(0.97); box-shadow: 0 0 0 3px var(--sc-soft); }
+
+.tip-box { background: var(--surface); border: 1.5px dashed var(--line); border-radius: 16px; padding: 10px 13px; font-size: 14px; color: var(--ink); line-height: 1.65; margin-bottom: 14px; }
+.tip-title { font-size: 12px; font-weight: 800; color: var(--sc); display: block; margin-bottom: 3px; }
+
+.sheet-foot { display: grid; grid-template-columns: 48px 1fr 48px; gap: 8px; align-items: center; }
+.btn.learned-on { background: var(--accent); border-color: var(--accent); color: #FFF; }
+
+/* Quiz panels */
+.panel { display: none; }
+.panel.active { display: block; }
+.quiz-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 24px; padding: 18px 16px; box-shadow: var(--shadow); text-align: center; }
+.quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.score-pill { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--ink); }
+.mode-toggle { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 4px; margin-bottom: 14px; }
+.mode-btn { min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; padding: 0 12px; cursor: pointer; }
+.mode-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+
+.q-prompt-num { font-family: 'Barlow Condensed', sans-serif; font-size: 62px; font-weight: 800; color: var(--accent); direction: ltr; line-height: 1; margin: 6px 0; }
+.q-prompt-en { font-size: 38px; font-weight: 800; color: var(--ink); direction: ltr; line-height: 1.2; margin: 6px 0; }
+.q-sub { font-size: 15px; color: var(--muted); margin: 4px 0 14px; }
+
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.choice {
+  min-height: 58px; border-radius: 16px; border: 1.5px solid var(--line);
+  background: var(--surface-2); color: var(--ink); font: inherit; font-size: 19px; font-weight: 800;
+  cursor: pointer; transition: transform 0.1s ease, background 0.15s ease;
+}
+.choice.ltr { direction: ltr; font-family: 'Pretendard', system-ui, sans-serif; font-size: 18px; }
+.choice:active { transform: scale(0.96); }
+.choice.right { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.choice.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+.feedback { min-height: 28px; margin-top: 12px; font-size: 15px; font-weight: 800; }
+.feedback.ok { color: var(--accent); }
+.feedback.err { color: var(--bad); }
+
+/* Spelling builder */
+.slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: ltr; margin: 14px 0; min-height: 50px; }
+.slot {
+  width: 34px; height: 46px; border-radius: 12px; border: 2px dashed var(--line);
+  background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--ink);
+}
+.slot.filled { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; direction: ltr; margin: 10px 0 14px; }
+.pick {
+  min-width: 44px; height: 48px; padding: 0 10px; border-radius: 13px;
+  border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
+  font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 800;
+  color: var(--ink); cursor: pointer; transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.pick:active { transform: scale(0.92); }
+.pick.used { opacity: 0.25; pointer-events: none; }
+.pick.shake { animation: shake 0.28s ease; border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.legend-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+.helper-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 90; white-space: nowrap; }
+.toast.show { opacity: 1; }
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* --- همراه مینی‌اپ تلگرام: نوار بازگشت به منو --- */
+.tg-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 12px 0;
+  padding-top: calc(10px + var(--tg-top, 0px) + env(safe-area-inset-top));
+  pointer-events: none;
+}
+.tg-home-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #1f2a2a;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent;
+}
+.tg-home-btn:active { transform: scale(0.96); }
+@media (prefers-color-scheme: dark) {
+  .tg-home-btn {
+    background: rgba(28, 38, 46, 0.78);
+    color: #eef3f2;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+}
+</style>
+</head>
+<body>
+<div class="tg-bar"><a class="tg-home-btn" href="../index.html" aria-label="بازگشت به منوی اپ‌ها">← منوی اپ‌ها</a></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>ماه‌های میلادی</h1>
+      <p>شماره، تلفظ صوتی و املای حرف‌به‌حرف</p>
+    </div>
+    <div class="prog-box">
+      <span class="prog-num" id="progNum">0 / 12</span>
+      <span class="prog-lbl">یاد گرفتم</span>
+    </div>
+  </header>
+
+  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="learn" type="button">۱۲ ماه</button>
+    <button class="tab" data-tab="numquiz" type="button">تمرین شماره</button>
+    <button class="tab" data-tab="spellquiz" type="button">تمرین املا</button>
+  </nav>
+
+  <!-- Tab 1: Learn 12 months -->
+  <section class="panel active" id="panel-learn">
+    <div class="season-legend" id="seasonFilter">
+      <button class="s-pill active" data-s="all" type="button">همه</button>
+      <button class="s-pill" data-s="winter" type="button"><span class="dot" style="background:var(--winter)"></span>زمستان</button>
+      <button class="s-pill" data-s="spring" type="button"><span class="dot" style="background:var(--spring)"></span>بهار</button>
+      <button class="s-pill" data-s="summer" type="button"><span class="dot" style="background:var(--summer)"></span>تابستان</button>
+      <button class="s-pill" data-s="autumn" type="button"><span class="dot" style="background:var(--autumn)"></span>پاییز</button>
+    </div>
+    <div class="grid" id="monthsGrid"></div>
+    <p class="legend-note">روی هر ماه بزن تا تلفظ واقعی، اسپل حرف‌به‌حرف و نکته حفظی رو ببینی.</p>
+  </section>
+
+  <!-- Tab 2: Number Quiz -->
+  <section class="panel" id="panel-numquiz">
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <span class="score-pill">امتیاز: <strong id="nqScore">۰</strong></span>
+        <span class="score-pill">پیاپی: <strong id="nqStreak">۰</strong></span>
+        <span class="score-pill">رکورد: <strong id="nqBest">۰</strong></span>
+      </div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="en2num" type="button">نام ← شماره</button>
+        <button class="mode-btn" data-mode="num2en" type="button">شماره ← نام</button>
+      </div>
+      <div id="nqPrompt"></div>
+      <div class="helper-row">
+        <button class="btn" id="nqPlayBtn" type="button">🔊 پخش تلفظ</button>
+      </div>
+      <div class="choices" id="nqChoices"></div>
+      <div class="feedback" id="nqFeedback"></div>
+      <div class="helper-row">
+        <button class="btn primary" id="nqNextBtn" type="button" style="display:none; min-width:160px;">سؤال بعدی</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab 3: Spelling Builder -->
+  <section class="panel" id="panel-spellquiz">
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <span class="score-pill">درست: <strong id="sqScore">۰</strong></span>
+        <span class="score-pill">رکورد: <strong id="sqBest">۰</strong></span>
+      </div>
+      <div class="q-prompt-num" id="sqNum">01</div>
+      <div class="q-sub" id="sqHint">ژانویه · ۳۱ روز</div>
+      <div class="helper-row">
+        <button class="btn primary" id="sqWordBtn" type="button">🔊 تلفظ ماه</button>
+        <button class="btn" id="sqSpellBtn" type="button">🔤 راهنمای اسپل</button>
+      </div>
+      <div class="slots" id="sqSlots"></div>
+      <div class="bank" id="sqBank"></div>
+      <div class="feedback" id="sqFeedback"></div>
+      <div class="helper-row">
+        <button class="btn" id="sqResetBtn" type="button">↺ پاک کردن حروف</button>
+        <button class="btn primary" id="sqNextBtn" type="button" style="display:none;">ماه بعدی</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Month Detail Modal -->
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <span class="season-tag" id="dSeason">زمستان</span>
+      <button class="icon-btn" id="dClose" type="button" aria-label="بستن">✕</button>
+    </div>
+    <div class="hero-card">
+      <div class="hero-num" id="dNum">01</div>
+      <div class="hero-en" id="dEn">January</div>
+      <div class="hero-fa" id="dFa">ژانویه</div>
+      <div class="hero-meta" id="dDays">۳۱ روز</div>
+    </div>
+    <p class="block-lbl">املای حرف‌به‌حرف (حروف صدادار رنگی هستند):</p>
+    <div class="spell-tiles" id="dTiles"></div>
+    <div class="pron-box">
+      <div class="pron-fa" id="dPronFa">جَنیوئری</div>
+      <div class="pron-ipa" id="dIpa">/ˈdʒænjuˌɛri/</div>
+    </div>
+    <div class="audio-row">
+      <button class="btn primary" id="dPlayWord" type="button">🔊 تلفظ کامل</button>
+      <button class="btn" id="dPlaySpell" type="button">🔤 اسپل صوتی</button>
+    </div>
+    <div class="tip-box">
+      <span class="tip-title">نکته حفظی</span>
+      <span id="dTip"></span>
+    </div>
+    <div class="sheet-foot">
+      <button class="icon-btn" id="dNext" type="button" aria-label="ماه بعدی">→</button>
+      <button class="btn" id="dLearnBtn" type="button">علامت بزن: بلدم</button>
+      <button class="icon-btn" id="dPrev" type="button" aria-label="ماه قبلی">←</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+const MONTHS = [
+  { n: 1,  en: "January",   fa: "ژانویه",   pron: "جَنیوئری",  ipa: "/ˈdʒænjuˌɛri/",  days: "۳۱", season: "winter", sLabel: "زمستان", tip: "ماه اول سال میلادی! با Jan شروع می‌شه و مثل خیلی از ماه‌های زمستونی به ary ختم می‌شه (Jan-u-ary)." },
+  { n: 2,  en: "February",  fa: "فوریه",    pron: "فِبریوئری", ipa: "/ˈfɛbruˌɛri/",   days: "۲۸ یا ۲۹", season: "winter", sLabel: "زمستان", tip: "دقت کن یه حرف r وسطش هست که خیلی‌ها جا می‌ندازن: Feb-ru-ary! کوتاه‌ترین ماه سال." },
+  { n: 3,  en: "March",     fa: "مارس",     pron: "مارچ",     ipa: "/mɑːrtʃ/",       days: "۳۱", season: "spring", sLabel: "بهار",   tip: "فقط ۵ حرفه و خیلی راحته! با رژه (march) یکی نوشته می‌شه: M-A-R-C-H." },
+  { n: 4,  en: "April",     fa: "آوریل",    pron: "اِیپریل",  ipa: "/ˈeɪprəl/",      days: "۳۰", season: "spring", sLabel: "بهار",   tip: "ماه چهارم، ۵ حرف کوتاه: A-P-R-I-L. اولش صدای «اِی» می‌ده نه «آ»." },
+  { n: 5,  en: "May",       fa: "می",       pron: "مِی",      ipa: "/meɪ/",          days: "۳۱", season: "spring", sLabel: "بهار",   tip: "کوتاه‌ترین نام بین همه ماه‌ها! فقط ۳ حرف: M-A-Y." },
+  { n: 6,  en: "June",      fa: "ژوئن",     pron: "جون",      ipa: "/dʒuːn/",        days: "۳۰", season: "summer", sLabel: "تابستان", tip: "ماه ۶ و ۷ کنار هم‌اند: June کوتاه‌تر (۴ حرف با e آخر) میاد اول!" },
+  { n: 7,  en: "July",      fa: "ژوئیه",    pron: "جولای",    ipa: "/dʒuˈlaɪ/",      days: "۳۱", season: "summer", sLabel: "تابستان", tip: "ماه ۷، هم‌خانواده June ولی آخرش ly داره و «لای» خونده می‌شه: J-U-L-Y." },
+  { n: 8,  en: "August",    fa: "آگوست",    pron: "آگِست",    ipa: "/ˈɔːɡəst/",      days: "۳۱", season: "summer", sLabel: "تابستان", tip: "با A-U شروع می‌شه (صدای «آ») و آخرش gust داره: Au-gust." },
+  { n: 9,  en: "September", fa: "سپتامبر",  pron: "سِپتِمبِر", ipa: "/sɛpˈtɛmbər/",   days: "۳۰", season: "autumn", sLabel: "پاییز",  tip: "از ماه ۹ تا ۱۲ همه به ber ختم می‌شن! Sep-tem-ber یعنی ۹." },
+  { n: 10, en: "October",   fa: "اکتبر",    pron: "آکتوبِر",  ipa: "/ɑːkˈtoʊbər/",   days: "۳۱", season: "autumn", sLabel: "پاییز",  tip: "مثل octopus (هشت‌پا) با Oct شروع می‌شه! شماره ۱۰ سال میلادی: Oc-to-ber." },
+  { n: 11, en: "November",  fa: "نوامبر",   pron: "نُوِمبِر",  ipa: "/noʊˈvɛmbər/",   days: "۳۰", season: "autumn", sLabel: "پاییز",  tip: "با No-vem شروع می‌شه و آخرش ber داره: No-vem-ber (شماره ۱۱)." },
+  { n: 12, en: "December",  fa: "دسامبر",   pron: "دیسِمبِر", ipa: "/dɪˈsɛmbər/",    days: "۳۱", season: "winter", sLabel: "زمستان", tip: "آخرین ماه سال (۱۲)! با De-cem شروع می‌شه (با c نه s) و آخرش ber داره." }
+];
+
+const VOWELS = new Set(["a","e","i","o","u"]);
+const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+const toFa = s => String(s).replace(/\d/g, d => FA_DIGITS[+d]);
+const pad2 = n => String(n).padStart(2, "0");
+
+const LS = {
+  get(k, fb=null){ try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch { return fb; } },
+  set(k, v){ try { localStorage.setItem(k, String(v)); } catch {} }
+};
+
+function isLearned(n){ return LS.get("em_learned_" + n, "0") === "1"; }
+function setLearned(n, val){ LS.set("em_learned_" + n, val ? "1" : "0"); }
+
+const player = document.getElementById("player");
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function playClip(file, btn){
+  try {
+    player.pause();
+    player.src = file;
+    if (btn) {
+      btn.classList.add("playing");
+      setTimeout(() => btn.classList.remove("playing"), 420);
+    }
+    const p = player.play();
+    if (p && p.catch) p.catch(() => showToast("پخش صدا ممکن نشد، دوباره بزن"));
+  } catch {
+    showToast("پخش صدا ممکن نشد");
+  }
+}
+
+/* --- Render Grid --- */
+let activeSeason = "all";
+function updateProgress(){
+  const count = MONTHS.filter(m => isLearned(m.n)).length;
+  document.getElementById("progNum").textContent = `${count} / 12`;
+  document.getElementById("barFill").style.width = `${Math.round((count / 12) * 100)}%`;
+}
+function renderGrid(){
+  const grid = document.getElementById("monthsGrid");
+  grid.innerHTML = "";
+  const list = activeSeason === "all" ? MONTHS : MONTHS.filter(m => m.season === activeSeason);
+  list.forEach(m => {
+    const learned = isLearned(m.n);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `mcard ${m.season}${learned ? " learned" : ""}`;
+    card.innerHTML = `
+      <div class="hole-row">
+        <span class="num-badge">${pad2(m.n)}</span>
+        <span class="done-mark">${learned ? "✓" : ""}</span>
+      </div>
+      <div class="en">${m.en}</div>
+      <div class="fa-pr">${m.pron}</div>
+      <div class="fa-nm">${m.fa}</div>
+    `;
+    card.addEventListener("click", () => openDetail(m.n));
+    grid.appendChild(card);
+  });
+  updateProgress();
+}
+
+/* --- Detail Sheet --- */
+let curMonth = 1;
+const backdrop = document.getElementById("backdrop");
+const sheet = document.getElementById("sheet");
+function openDetail(n){
+  curMonth = n;
+  const m = MONTHS[n - 1];
+  sheet.className = `sheet ${m.season}`;
+  document.getElementById("dSeason").textContent = m.sLabel;
+  document.getElementById("dNum").textContent = pad2(m.n);
+  document.getElementById("dEn").textContent = m.en;
+  document.getElementById("dFa").textContent = m.fa;
+  document.getElementById("dDays").textContent = `${m.days} روز`;
+  document.getElementById("dPronFa").textContent = m.pron;
+  document.getElementById("dIpa").textContent = m.ipa;
+  document.getElementById("dTip").textContent = m.tip;
+
+  const tiles = document.getElementById("dTiles");
+  tiles.innerHTML = "";
+  m.en.split("").forEach(ch => {
+    const d = document.createElement("span");
+    d.className = "tile" + (VOWELS.has(ch.toLowerCase()) ? " vowel" : "");
+    d.textContent = ch.toUpperCase();
+    tiles.appendChild(d);
+  });
+
+  const lb = document.getElementById("dLearnBtn");
+  const learned = isLearned(n);
+  lb.textContent = learned ? "✓ بلدم (برای برداشتن بزن)" : "علامت بزن: بلدم";
+  lb.className = learned ? "btn learned-on" : "btn";
+
+  backdrop.classList.add("open");
+}
+function closeDetail(){ backdrop.classList.remove("open"); }
+document.getElementById("dClose").addEventListener("click", closeDetail);
+backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDetail(); });
+document.getElementById("dPlayWord").addEventListener("click", e => playClip(`audio/m${curMonth}.mp3`, e.currentTarget));
+document.getElementById("dPlaySpell").addEventListener("click", e => playClip(`audio/s${curMonth}.mp3`, e.currentTarget));
+document.getElementById("dLearnBtn").addEventListener("click", () => {
+  const next = !isLearned(curMonth);
+  setLearned(curMonth, next);
+  openDetail(curMonth);
+  renderGrid();
+  showToast(next ? "آفرین! ثبت شد" : "از لیست یادگرفته‌ها برداشته شد");
+});
+document.getElementById("dPrev").addEventListener("click", () => openDetail(curMonth === 1 ? 12 : curMonth - 1));
+document.getElementById("dNext").addEventListener("click", () => openDetail(curMonth === 12 ? 1 : curMonth + 1));
+
+/* --- Tabs & Season Filter --- */
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + btn.dataset.tab));
+    try { sessionStorage.setItem("em_tab", btn.dataset.tab); } catch {}
+    if (btn.dataset.tab === "numquiz" && !nqCurrent) nextNumQ();
+    if (btn.dataset.tab === "spellquiz" && !sqCurrent) nextSpellQ();
+  });
+});
+document.querySelectorAll("#seasonFilter .s-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeSeason = btn.dataset.s;
+    document.querySelectorAll("#seasonFilter .s-pill").forEach(b => b.classList.toggle("active", b === btn));
+    renderGrid();
+  });
+});
+
+/* --- Number Quiz --- */
+let nqMode = "en2num", nqScore = 0, nqStreak = 0, nqCurrent = null, nqLocked = false;
+let nqBest = parseInt(LS.get("em_best_num", "0"), 10) || 0;
+const syncNqStats = () => {
+  document.getElementById("nqScore").textContent = toFa(nqScore);
+  document.getElementById("nqStreak").textContent = toFa(nqStreak);
+  document.getElementById("nqBest").textContent = toFa(nqBest);
+};
+syncNqStats();
+
+document.querySelectorAll(".mode-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    nqMode = b.dataset.mode;
+    document.querySelectorAll(".mode-btn").forEach(x => x.classList.toggle("active", x === b));
+    nextNumQ();
+  });
+});
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function nextNumQ(){
+  nqLocked = false;
+  nqCurrent = MONTHS[Math.floor(Math.random() * MONTHS.length)];
+  const others = shuffle(MONTHS.filter(m => m.n !== nqCurrent.n)).slice(0, 3);
+  const opts = shuffle([nqCurrent, ...others]);
+
+  const pr = document.getElementById("nqPrompt");
+  if (nqMode === "en2num") {
+    pr.innerHTML = `<div class="q-prompt-en">${nqCurrent.en}</div><div class="q-sub">چندمین ماه میلادی است؟</div>`;
+    document.getElementById("nqPlayBtn").style.display = "inline-flex";
+  } else {
+    pr.innerHTML = `<div class="q-prompt-num">${pad2(nqCurrent.n)}</div><div class="q-sub">ماه ${toFa(nqCurrent.n)} میلادی (${nqCurrent.sLabel}) کدام است؟</div>`;
+    document.getElementById("nqPlayBtn").style.display = "none";
+  }
+
+  const ch = document.getElementById("nqChoices");
+  ch.innerHTML = "";
+  opts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice" + (nqMode === "num2en" ? " ltr" : "");
+    btn.textContent = nqMode === "en2num" ? `ماه ${toFa(opt.n)}` : opt.en;
+    btn.addEventListener("click", () => answerNumQ(btn, opt));
+    ch.appendChild(btn);
+  });
+
+  document.getElementById("nqFeedback").textContent = "";
+  document.getElementById("nqFeedback").className = "feedback";
+  document.getElementById("nqNextBtn").style.display = "none";
+}
+
+function answerNumQ(btn, opt){
+  if (nqLocked) return;
+  nqLocked = true;
+  const fb = document.getElementById("nqFeedback");
+  const isOk = opt.n === nqCurrent.n;
+  if (isOk) {
+    btn.classList.add("right");
+    nqScore++; nqStreak++;
+    if (nqStreak > nqBest) { nqBest = nqStreak; LS.set("em_best_num", nqBest); }
+    fb.textContent = `آفرین! ${nqCurrent.fa}، ماه ${toFa(nqCurrent.n)} است.`;
+    fb.className = "feedback ok";
+  } else {
+    btn.classList.add("wrong");
+    nqStreak = 0;
+    document.querySelectorAll("#nqChoices .choice").forEach(b => {
+      const targetText = nqMode === "en2num" ? `ماه ${toFa(nqCurrent.n)}` : nqCurrent.en;
+      if (b.textContent === targetText) b.classList.add("right");
+    });
+    fb.textContent = `درستش ماه ${toFa(nqCurrent.n)} (${nqCurrent.fa}) بود.`;
+    fb.className = "feedback err";
+  }
+  playClip(`audio/m${nqCurrent.n}.mp3`);
+  syncNqStats();
+  document.getElementById("nqNextBtn").style.display = "inline-flex";
+}
+document.getElementById("nqPlayBtn").addEventListener("click", e => { if (nqCurrent) playClip(`audio/m${nqCurrent.n}.mp3`, e.currentTarget); });
+document.getElementById("nqNextBtn").addEventListener("click", nextNumQ);
+
+/* --- Spelling Builder --- */
+let sqScore = 0, sqCurrent = null, sqTyped = [], sqTiles = [];
+let sqBest = parseInt(LS.get("em_best_spell", "0"), 10) || 0;
+const syncSqStats = () => {
+  document.getElementById("sqScore").textContent = toFa(sqScore);
+  document.getElementById("sqBest").textContent = toFa(sqBest);
+};
+syncSqStats();
+
+function nextSpellQ(){
+  sqCurrent = MONTHS[Math.floor(Math.random() * MONTHS.length)];
+  sqTyped = [];
+  const letters = sqCurrent.en.toUpperCase().split("").map((ch, idx) => ({ id: idx, ch, used: false }));
+  sqTiles = shuffle(letters);
+  document.getElementById("sqNum").textContent = pad2(sqCurrent.n);
+  document.getElementById("sqHint").textContent = `${sqCurrent.fa} · ${sqCurrent.pron} · ${toFa(sqCurrent.en.length)} حرف`;
+  document.getElementById("sqFeedback").textContent = "";
+  document.getElementById("sqFeedback").className = "feedback";
+  document.getElementById("sqNextBtn").style.display = "none";
+  renderSpell();
+}
+function renderSpell(){
+  const slots = document.getElementById("sqSlots");
+  slots.innerHTML = "";
+  const target = sqCurrent.en.toUpperCase();
+  for (let i = 0; i < target.length; i++){
+    const s = document.createElement("span");
+    s.className = "slot" + (i < sqTyped.length ? " filled" : "");
+    s.textContent = i < sqTyped.length ? sqTyped[i] : "";
+    slots.appendChild(s);
+  }
+  const bank = document.getElementById("sqBank");
+  bank.innerHTML = "";
+  sqTiles.forEach(item => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pick" + (item.used ? " used" : "");
+    b.textContent = item.ch;
+    b.addEventListener("click", () => pickLetter(item, b));
+    bank.appendChild(b);
+  });
+}
+function pickLetter(item, btn){
+  if (!sqCurrent || item.used) return;
+  const target = sqCurrent.en.toUpperCase();
+  const pos = sqTyped.length;
+  if (item.ch === target[pos]) {
+    item.used = true;
+    sqTyped.push(item.ch);
+    renderSpell();
+    if (sqTyped.length === target.length) {
+      sqScore++;
+      if (sqScore > sqBest) { sqBest = sqScore; LS.set("em_best_spell", sqBest); }
+      syncSqStats();
+      const fb = document.getElementById("sqFeedback");
+      fb.textContent = "عالی! املاش کامل درست بود 🎉";
+      fb.className = "feedback ok";
+      document.getElementById("sqNextBtn").style.display = "inline-flex";
+      playClip(`audio/m${sqCurrent.n}.mp3`);
+    }
+  } else {
+    btn.classList.add("shake");
+    setTimeout(() => btn.classList.remove("shake"), 300);
+    const fb = document.getElementById("sqFeedback");
+    fb.textContent = "حرف بعدی این نیست، دوباره امتحان کن!";
+    fb.className = "feedback err";
+  }
+}
+document.getElementById("sqWordBtn").addEventListener("click", e => { if (sqCurrent) playClip(`audio/m${sqCurrent.n}.mp3`, e.currentTarget); });
+document.getElementById("sqSpellBtn").addEventListener("click", e => { if (sqCurrent) playClip(`audio/s${sqCurrent.n}.mp3`, e.currentTarget); });
+document.getElementById("sqResetBtn").addEventListener("click", () => {
+  if (!sqCurrent) return;
+  sqTyped = []; sqTiles.forEach(t => t.used = false);
+  document.getElementById("sqFeedback").textContent = "";
+  document.getElementById("sqNextBtn").style.display = "none";
+  renderSpell();
+});
+document.getElementById("sqNextBtn").addEventListener("click", nextSpellQ);
+
+renderGrid();
+</script>
+<script>
+(function () {
+  function initTg() {
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        var wa = window.Telegram.WebApp;
+        wa.ready();
+        wa.expand();
+        var top = 0;
+        if (wa.safeAreaInset && typeof wa.safeAreaInset.top === "number") top += wa.safeAreaInset.top;
+        if (wa.contentSafeAreaInset && typeof wa.contentSafeAreaInset.top === "number") top += wa.contentSafeAreaInset.top;
+        if (top > 0) document.documentElement.style.setProperty("--tg-top", top + "px");
+      }
+    } catch (e) {}
+  }
+  initTg();
+})();
+</script>
+</body>
+</html>
